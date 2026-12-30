@@ -1,0 +1,5 @@
+node_modules
+dist/
+*.local.json
+tests/e2e/.out/
+test-results/

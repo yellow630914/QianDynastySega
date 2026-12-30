@@ -1,0 +1,17 @@
+{
+  "extends": "@vue/tsconfig/tsconfig.dom.json",
+  "include": ["env.d.ts", "src/**/*", "src/**/*.vue"],
+  "compilerOptions": {
+    "noUncheckedIndexedAccess": true,
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "types": ["vite/client"],
+    "paths": {
+      "@/*": ["./src/*"],
+      "@engine/*": ["../engine/src/*"],
+      "opencc-js": ["./node_modules/opencc-js/types/full.d.ts"],
+      "opencc-js/t2cn": ["./node_modules/opencc-js/types/full.d.ts"],
+      "@anthropic-ai/sdk": ["./node_modules/@anthropic-ai/sdk"]
+    },
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo"
+  }
+}

@@ -1,0 +1,5467 @@
+{
+  "format": "lic-world",
+  "version": 1,
+  "kind": "base",
+  "meta": {
+    "id": "base",
+    "name": "魔都迷途",
+    "city": "滬海市",
+    "era": "2020 年代",
+    "description": "預設世界：架空城市滬海市與四季國際中心。"
+  },
+  "setting": "滬海市是一座繁華的國際都市，簡稱「滬」，人稱魔都。故事的核心舞台是四季國際中心：一棟住商混合的超高層綜合體，地下是生活層與預約制的塞壬醫美，往上依序是大堂、酒店、娛樂辦公層、居住層與豪宅層。樓層即階層，門禁卡決定一個人能去哪裡。這是一個寫實的成人都市生活世界，所有角色都是成年人。",
+  "scanDepth": 1,
+  "lore": [
+    {
+      "id": "fsic_floors",
+      "name": "四季國際中心的樓層與門禁",
+      "category": "rule",
+      "keys": ["樓層", "電梯", "四季", "大樓", "門禁"],
+      "content": "四季國際中心的樓層是固定的：地下 B5 到地上 50F，分成車庫（B4-B5）、生活層（B1-B2）、1F 大堂、酒店（2-10F）、娛樂辦公層（11-20F）、居住層（21-40F）與高區（41-50F）。新出現的地方（店面、房間、單位）掛在既有的樓層或區域底下；不新增樓層，也不編造新的樓層號碼。酒店、居住層與高區要有對應的門禁卡或住戶帶領，不寫出繞過門禁的通道。",
+      "constant": true,
+      "enabled": true,
+      "order": 101,
+      "tasks": ["intent", "narration", "extraction"],
+      "note": "M4-stage-data：04 章 §4、§6.4；世界書條目 27（st27）；ADR 0019、0021"
+    },
+    {
+      "id": "siren_training",
+      "name": "塞壬的形象與職能培訓",
+      "category": "knowledge",
+      "keys": ["培訓", "學員", "形象課", "B3 會員區"],
+      "content": "對外叫「形象與職能培訓」；裡面實際在教怎麼拿身體和應對留住客人、賣上價錢，細節看塞壬生命美學中心的資料。\n課程模板：儀態與形體、妝容與鏡頭、說話與應對、情境練習、遇到麻煩怎麼脫身。一天大概是上午練形體、上妝，下午分組做情境，收課前老師逐一點評。\n氛圍：同班有來「升級配置」的熟手，有被會所或按摩店送來的，也有衝著高薪名目來的外地女孩；老師客氣，講話像企業內訓，什麼都叫「自我投資」。整面牆的鏡子，燈打得又勻又亮；大家不太問彼此的本名。\n上課時手機統一收在門口的櫃子裡，下課或要走時自己拿。\n上多久、幾堂、收多少錢照正文發展決定；學員隨時可以走，沒有人攔。\n結業時會有人來看、來開條件。\n學到什麼照實寫在正文裡就好，不寫成數值。",
+      "constant": false,
+      "enabled": true,
+      "order": 102,
+      "audience": "narrator",
+      "tasks": ["narration"],
+      "note": "M8-stage-data：07 章 §4.2、§4.4；世界書條目 28（st28）；dev/work/M8-overview.md §5；ADR 0048 §5"
+    }
+  ],
+  "locations": [
+    {
+      "id": "fsic_1f",
+      "name": "四季國際中心 1F 大堂",
+      "aliases": ["四季大堂", "一樓大堂", "1F 大堂"],
+      "description": "前台與禮賓、高級餐廳、輕奢咖啡、酒吧與酒廊、會員制俱樂部、健身房、SPA、精品店。大堂酒吧是全樓最體面的「獵場」，跨階層偶遇最常發生之處。",
+      "tags": ["大樓", "公共"],
+      "links": [
+        { "to": "fsic_b1", "minutes": 3, "via": "手扶梯" },
+        { "to": "fsic_1f_boutique", "minutes": 1 },
+        { "to": "fsic_mixed", "minutes": 4, "via": "電梯" },
+        { "to": "fsic_res", "minutes": 4, "via": "電梯" },
+        { "to": "old_compound", "minutes": 45, "via": "地鐵" },
+        { "to": "university", "minutes": 40, "via": "地鐵" },
+        { "to": "riverside_office", "minutes": 30, "via": "地鐵" },
+        { "to": "shopping_district", "minutes": 20, "via": "地鐵" },
+        { "to": "hospital", "minutes": 30, "via": "地鐵" },
+        { "to": "police_station", "minutes": 15, "via": "步行" },
+        { "to": "fsic", "minutes": 1 },
+        { "to": "fsic_garage", "minutes": 3, "via": "電梯" },
+        { "to": "fsic_hotel", "minutes": 2, "via": "電梯" },
+        { "to": "fsic_15f", "minutes": 4, "via": "電梯" },
+        { "to": "fsic_23f", "minutes": 4, "via": "電梯" },
+        { "to": "fsic_top", "minutes": 5, "via": "電梯" },
+        { "to": "fsic_41f", "minutes": 5, "via": "電梯" },
+        { "to": "expo_center", "minutes": 60, "via": "地鐵" },
+        { "to": "midtown_flat", "minutes": 30, "via": "地鐵" },
+        {"to": "fsic_22f", "minutes": 4, "via": "電梯"}
+      ],
+      "parentId": "fsic",
+      "level": 1
+    },
+    {
+      "id": "fsic_b1",
+      "name": "四季國際中心 B1-B2 生活層",
+      "aliases": ["生活層", "地下商場", "B1 生活層"],
+      "description": "生鮮超市、便利店、藥妝店、連鎖餐飲、麵包咖啡、診所藥房、快遞驛站、洗衣店。白天人潮洶湧；深夜是加班者、夜班技師與外賣騎手的食堂。往裡走是超市、便利店與藥妝店。",
+      "tags": ["大樓", "公共", "商店"],
+      "links": [
+        { "to": "fsic_1f", "minutes": 3, "via": "手扶梯" },
+        { "to": "fsic_b1_market", "minutes": 2 },
+        { "to": "fsic_b1_cvs", "minutes": 1 },
+        { "to": "fsic_b1_drugstore", "minutes": 2 },
+        { "to": "fsic_b3", "minutes": 2, "via": "電梯" }
+      ],
+      "parentId": "fsic",
+      "level": -1
+    },
+    {
+      "id": "fsic_mixed",
+      "name": "四季國際中心 11-20F 娛樂辦公層",
+      "aliases": ["娛樂層", "娛樂辦公層", "混合層"],
+      "description": "新創企業、小型貿易公司、私人俱樂部、直播工作室、各式會所、KTV、劇本殺與桌遊吧、私廚。白天是冷清的辦公走廊，入夜後霓虹與低音從門縫滲出。",
+      "tags": ["大樓"],
+      "links": [
+        { "to": "fsic_1f", "minutes": 4, "via": "電梯" },
+        { "to": "fsic_res", "minutes": 3, "via": "電梯" }
+      ],
+      "parentId": "fsic",
+      "level": 11
+    },
+    {
+      "id": "fsic_res",
+      "name": "四季國際中心 21-40F 居住層",
+      "aliases": ["住宅層", "居住層", "高層住宅"],
+      "description": "一居室套房、大開間、複式小戶型。21–28F 入門價位，35F 以上是明星技師與頭部網紅的居所。住戶身分與客源高度重疊。",
+      "tags": ["大樓"],
+      "links": [
+        { "to": "fsic_1f", "minutes": 4, "via": "電梯" },
+        { "to": "fsic_mixed", "minutes": 3, "via": "電梯" },
+        {"to": "fsic_22f", "minutes": 1}
+      ],
+      "parentId": "fsic",
+      "level": 21
+    },
+    {
+      "id": "old_compound",
+      "name": "老小區合租房",
+      "aliases": ["合租房", "出租屋", "老小區"],
+      "description": "通勤要四十五分鐘的老小區，六樓無電梯，一套三室分租給三戶。牆薄、熱水器要排隊。",
+      "tags": ["城市"],
+      "links": [
+        { "to": "fsic_1f", "minutes": 45, "via": "地鐵" },
+        { "to": "shopping_district", "minutes": 30, "via": "地鐵" },
+        { "to": "university", "minutes": 35, "via": "地鐵" }
+      ]
+    },
+    {
+      "id": "university",
+      "name": "大學",
+      "aliases": ["滬海城市大學"],
+      "description": "滬海城市大學，滬海的一所綜合大學，有學籍、課表與社團。",
+      "tags": ["城市"],
+      "links": [
+        { "to": "fsic_1f", "minutes": 40, "via": "地鐵" },
+        { "to": "old_compound", "minutes": 35, "via": "地鐵" },
+        { "to": "university_dorm", "minutes": 5 }
+      ]
+    },
+    {
+      "id": "riverside_office",
+      "name": "濱江金融區辦公區",
+      "aliases": ["辦公區", "金融區", "濱江辦公區"],
+      "description": "玻璃帷幕的寫字樓群，正規職場。",
+      "tags": ["城市"],
+      "links": [{ "to": "fsic_1f", "minutes": 30, "via": "地鐵" }, { "to": "midtown_flat", "minutes": 15, "via": "步行" }]
+    },
+    {
+      "id": "shopping_district",
+      "name": "商圈",
+      "description": "實體店購物的商圈，商場、快時尚與街邊小店。",
+      "tags": ["城市", "商圈"],
+      "links": [
+        { "to": "fsic_1f", "minutes": 20, "via": "地鐵" },
+        { "to": "old_compound", "minutes": 30, "via": "地鐵" }
+      ]
+    },
+    {
+      "id": "hospital",
+      "name": "醫院",
+      "description": "市區的綜合醫院，門診大廳永遠擁擠。",
+      "tags": ["城市"],
+      "links": [{ "to": "fsic_1f", "minutes": 30, "via": "地鐵" }]
+    },
+    {
+      "id": "police_station",
+      "name": "轄區派出所",
+      "aliases": ["派出所"],
+      "description": "四季國際中心所在轄區的派出所：接待台、長椅與登記窗口，裡面是留置室。",
+      "tags": ["城市"],
+      "links": [{ "to": "fsic_1f", "minutes": 15, "via": "步行" }]
+    },
+    {
+      "id": "fsic",
+      "name": "四季國際中心",
+      "aliases": ["四季中心", "四季大樓", "四季"],
+      "description": "滬海市的超高層住商混合綜合體，地上 50 層、地下 5 層，佔地約 15 萬平方米，玻璃幕牆與霓虹光帶，24 小時不間斷運轉。這裡指大樓外面的廣場與正門；進了門是 1F 大堂。",
+      "tags": ["大樓"],
+      "links": [{ "to": "fsic_1f", "minutes": 1 }]
+    },
+    {
+      "id": "fsic_garage",
+      "name": "四季國際中心 B4-B5 車庫",
+      "aliases": ["地下車庫", "車庫"],
+      "description": "停車場、設備機房、蓄水池與垃圾處理。車庫直通貨梯與消防通道，全樓人員進出最不受監控的一條路。",
+      "tags": ["大樓", "車庫"],
+      "parentId": "fsic",
+      "level": -4,
+      "links": [{ "to": "fsic_1f", "minutes": 3, "via": "電梯" }]
+    },
+    {
+      "id": "fsic_hotel",
+      "name": "四季國際中心 2-10F 酒店",
+      "aliases": ["酒店", "酒店客房層"],
+      "description": "面向旅客的酒店客房樓層，樓層越高房型越好。客人有商務旅客、遊客與樓下會所的客人；前台、安保與樓層服務員對樓內的交易心知肚明，登記與查房可以靈活處理。需要酒店房卡才上得去。",
+      "tags": ["大樓", "酒店"],
+      "parentId": "fsic",
+      "level": 2,
+      "links": [{ "to": "fsic_1f", "minutes": 2, "via": "電梯" }]
+    },
+    {
+      "id": "fsic_15f",
+      "name": "四季國際中心 15F",
+      "aliases": ["15 樓", "十五樓"],
+      "description": "娛樂辦公層裡的一層：白天是新創公司與貿易公司的冷清辦公走廊，入夜後 KTV、會所與直播工作室開門，霓虹與低音從門縫滲出。隔音差、走廊長、鄰里互不干涉。",
+      "tags": ["辦公", "娛樂"],
+      "parentId": "fsic_mixed",
+      "level": 15,
+      "links": [
+        { "to": "fsic_mixed", "minutes": 1 },
+        { "to": "fsic_1f", "minutes": 4, "via": "電梯" }
+      ]
+    },
+    {
+      "id": "fsic_15f_startup",
+      "name": "澄光網路科技",
+      "aliases": ["澄光", "新創公司"],
+      "description": "一家十來個人的新創公司，開放式辦公室擠著白板與外賣盒，白天上班時間才開門。",
+      "tags": ["辦公"],
+      "parentId": "fsic_15f",
+      "links": [{ "to": "fsic_15f", "minutes": 1 }]
+    },
+    {
+      "id": "fsic_15f_trade",
+      "name": "雲帆貿易公司",
+      "aliases": ["雲帆", "貿易公司"],
+      "description": "小型貿易公司，兩間辦公室加一間堆滿樣品的倉間，白天辦公、下班就鎖門。",
+      "tags": ["辦公"],
+      "parentId": "fsic_15f",
+      "links": [{ "to": "fsic_15f", "minutes": 1 }]
+    },
+    {
+      "id": "fsic_15f_ktv",
+      "name": "霓虹唱享 KTV",
+      "aliases": ["霓虹唱享", "15F KTV"],
+      "description": "走廊盡頭的量販式 KTV，大小包房一整排，入夜才開，音樂聲從門縫一路漏到電梯口。",
+      "tags": ["娛樂"],
+      "parentId": "fsic_15f",
+      "links": [{ "to": "fsic_15f", "minutes": 1 }]
+    },
+    {
+      "id": "fsic_15f_club",
+      "name": "雲上會所",
+      "aliases": ["雲上", "會所"],
+      "description": "需要熟人帶路的私人會所，厚重的門後是酒局與牌桌，晚上才營業。",
+      "tags": ["娛樂"],
+      "parentId": "fsic_15f",
+      "links": [{ "to": "fsic_15f", "minutes": 1 }]
+    },
+    {
+      "id": "fsic_15f_studio",
+      "name": "星橋直播工作室",
+      "aliases": ["星橋", "直播工作室"],
+      "description": "租了半層的直播工作室，幾間佈景小房與一個公用化妝區，主播多在晚上開播。",
+      "tags": ["娛樂", "直播"],
+      "parentId": "fsic_15f",
+      "links": [{ "to": "fsic_15f", "minutes": 1 }]
+    },
+    {
+      "id": "fsic_15f_studio_b",
+      "name": "棉花糖直播間",
+      "aliases": ["棉花糖", "棉花糖工作室"],
+      "description": "走廊盡頭隔出來的小工作室，一間粉色佈景小房、一張堆滿零食的長桌，牆上貼滿手寫的生日卡片，主播多在晚上開播。",
+      "tags": ["娛樂", "直播"],
+      "parentId": "fsic_15f",
+      "links": [{ "to": "fsic_15f", "minutes": 1 }]
+    },
+    {
+      "id": "fsic_23f",
+      "name": "四季國際中心 23F",
+      "aliases": ["23 樓", "二十三樓"],
+      "description": "居住層的一層，長走廊兩側是一居室套房與小開間，外賣櫃與垃圾間在電梯旁。住戶多在樓下上班、樓上生活，鄰里之間互不多問。需要住戶門禁卡，或由住戶帶上來。",
+      "tags": ["住宅"],
+      "parentId": "fsic_res",
+      "level": 23,
+      "links": [
+        { "to": "fsic_res", "minutes": 1 },
+        { "to": "fsic_1f", "minutes": 4, "via": "電梯" },
+        { "to": "fsic_2312", "minutes": 1 }
+      ]
+    },
+    {
+      "id": "fsic_2307",
+      "name": "2307 小開間",
+      "aliases": ["2307", "2307 房", "小開間"],
+      "description": "23F 的一間小開間：一個房間兼客廳，一個小廚台、一個小浴室與一扇看得到對面樓的窗。牆面刷得很白，窗台上有前一位住戶留下的一圈水漬，推開門就能一眼看完整個房間。",
+      "tags": ["住宅"],
+      "parentId": "fsic_23f",
+      "links": [{ "to": "fsic_23f", "minutes": 1 }]
+    },
+    {
+      "id": "fsic_top",
+      "name": "四季國際中心 41-50F 高區",
+      "aliases": ["高區", "頂層", "豪宅層"],
+      "description": "豪宅平層與大平層複式，一層約十戶，部分樓層整層打通。不談價格，只談關係；住戶多半是被某人「放在樓上」的人。電梯需要高區住戶卡。",
+      "tags": ["大樓", "豪宅"],
+      "parentId": "fsic",
+      "level": 41,
+      "links": [{ "to": "fsic_1f", "minutes": 5, "via": "電梯" }]
+    },
+    {
+      "id": "fsic_41f",
+      "name": "四季國際中心 41F",
+      "aliases": ["41 樓", "四十一樓"],
+      "description": "高區的第一層，鋪著厚地毯的安靜走廊，每扇門之間隔得很遠，連腳步聲都被吸走。",
+      "tags": ["豪宅"],
+      "parentId": "fsic_top",
+      "level": 41,
+      "links": [
+        { "to": "fsic_top", "minutes": 1 },
+        { "to": "fsic_1f", "minutes": 5, "via": "電梯" }
+      ]
+    },
+    {
+      "id": "expo_center",
+      "name": "星河漫展會場",
+      "aliases": ["漫展會場", "漫展", "星河會場"],
+      "description": "城市另一端的大型展覽場館，漫展、同人活動與限時快閃常在這裡舉辦；cos 委託與角色扮演的人潮聚集處。",
+      "tags": ["城市", "展覽"],
+      "links": [{ "to": "fsic_1f", "minutes": 60, "via": "地鐵" }]
+    },
+    {
+      "id": "fsic_b1_market",
+      "name": "四季鮮集生鮮超市",
+      "aliases": ["生鮮超市", "超市", "鮮集"],
+      "description": "B1 最大的一間生鮮超市，蔬果、蛋奶、米麵、調味與冷凍食品一排排擺齊。下班後的住戶推著小車來補貨，早上最新鮮，傍晚有限時折扣的標籤。",
+      "tags": ["大樓", "公共", "商店"],
+      "links": [{ "to": "fsic_b1", "minutes": 2 }],
+      "parentId": "fsic_b1",
+      "level": -1
+    },
+    {
+      "id": "fsic_b1_cvs",
+      "name": "整點便利店",
+      "aliases": ["便利店", "整點"],
+      "description": "二十四小時不打烊的連鎖便利店，亮得有些刺眼。熱食櫃、咖啡機與微波爐是深夜加班者的救星。",
+      "tags": ["大樓", "公共", "商店"],
+      "links": [{ "to": "fsic_b1", "minutes": 1 }],
+      "parentId": "fsic_b1",
+      "level": -1
+    },
+    {
+      "id": "fsic_b1_drugstore",
+      "name": "安和藥妝店",
+      "aliases": ["藥妝店", "藥妝", "安和"],
+      "description": "明亮整齊的藥妝店，成藥、保養品、化妝品與日用品分區陳列，店員會主動問你要找什麼。",
+      "tags": ["大樓", "公共", "商店"],
+      "links": [{ "to": "fsic_b1", "minutes": 2 }],
+      "parentId": "fsic_b1",
+      "level": -1
+    },
+    {
+      "id": "fsic_1f_boutique",
+      "name": "雅序精品店",
+      "aliases": ["精品店", "精品", "雅序"],
+      "description": "位在大堂一角的精品店，落地櫥窗裡擺著包款、洋裝與腕錶，燈光打得柔和，店員站得很遠，客人不開口就不會上前。",
+      "tags": ["大樓", "公共", "商店"],
+      "links": [{ "to": "fsic_1f", "minutes": 1 }],
+      "parentId": "fsic_1f",
+      "level": 1
+    },
+    {
+      "id": "fsic_b3",
+      "name": "塞壬生命美學中心 前廳",
+      "aliases": ["B3 前廳", "塞壬前廳"],
+      "description": "四季國際中心 B3 層的醫療美容門診：前台、導醫、消毒間與休息區一應俱全，接預約做皮膚管理、水光光電、注射微整、口腔美容與體檢諮詢。診間與治療室都在前廳這一側；會員區是走廊盡頭另一道要刷卡的門。",
+      "tags": ["大樓", "公共"],
+      "links": [
+        { "to": "fsic_b1", "minutes": 2, "via": "電梯" },
+        { "to": "fsic_b3_inner", "minutes": 1 }
+      ],
+      "parentId": "fsic",
+      "level": -3
+    },
+    {
+      "id": "fsic_b3_inner",
+      "name": "B3 會員區",
+      "aliases": ["會員區"],
+      "description": "B3 走廊盡頭那道要刷卡的門裡面，只接待會員：要有會員卡，或由會員帶進去。",
+      "tags": ["大樓"],
+      "links": [{ "to": "fsic_b3", "minutes": 1 }],
+      "parentId": "fsic_b3",
+      "level": -3
+    },
+    {
+      "id": "university_dorm",
+      "name": "滬海城市大學宿舍",
+      "aliases": ["大學宿舍", "宿舍", "寢室"],
+      "description": "滬海城市大學的學生宿舍：四人間、上床下桌，隔音差，隔壁講電話聽得一清二楚。晚上十一點關大門，晚歸要叫醒宿管阿姨開門。",
+      "tags": ["城市"],
+      "links": [{ "to": "university", "minutes": 5 }],
+      "parentId": "university"
+    },
+    {
+      "id": "midtown_flat",
+      "name": "中檔一室戶",
+      "aliases": [
+        "一室戶",
+        "濱江的一室戶"
+      ],
+      "description": "金融區附近一棟新式公寓裡的一室戶：一房一衛帶開放廚房，落地窗、感應燈、樓下有門衛。地段好，租金也跟地段一樣高。",
+      "tags": [
+        "城市",
+        "住宅"
+      ],
+      "links": [
+        {
+          "to": "riverside_office",
+          "minutes": 15,
+          "via": "步行"
+        },
+        {
+          "to": "fsic_1f",
+          "minutes": 30,
+          "via": "地鐵"
+        }
+      ]
+    },
+    {
+      "id": "fsic_2312",
+      "name": "2312 小開間",
+      "aliases": [
+        "2312",
+        "2312 房"
+      ],
+      "description": "23F 的一間小開間：一張床、一張沙發、小廚台和小浴室，窗外是對面樓的招牌。東西不多，衣架上掛得滿滿的。",
+      "tags": [
+        "住宅"
+      ],
+      "parentId": "fsic_23f",
+      "links": [
+        {
+          "to": "fsic_23f",
+          "minutes": 1
+        }
+      ]
+    },
+    {"id": "fsic_22f", "name": "四季國際中心 22F", "aliases": ["22 樓", "二十二樓"], "description": "居住層的一層，長走廊兩側是小開間，門口堆著快遞盒，電梯旁貼著物業的繳費通知。需要住戶門禁卡，或由住戶帶上來。", "tags": ["住宅"], "parentId": "fsic_res", "level": 22, "links": [{"to": "fsic_res", "minutes": 1}, {"to": "fsic_1f", "minutes": 4, "via": "電梯"}, {"to": "fsic_2209", "minutes": 1}]},
+    {"id": "fsic_2209", "name": "2209 小開間", "aliases": ["2209", "2209 房"], "description": "22F 的一間小開間：床、書桌與小廚台擠在一個房間裡，牆上還留著貼過背景布的膠痕，窗簾常年拉著一半。", "tags": ["住宅"], "parentId": "fsic_22f", "links": [{"to": "fsic_22f", "minutes": 1}]},
+    {"id": "fsic_33f", "name": "四季國際中心 33F", "aliases": ["33樓", "33F"], "description": "居住層的中高樓層，走廊寬，幾戶門口都擺著快遞箱與換季的鞋櫃，不少住戶在家裡工作。需要住戶門禁卡，或由住戶帶上來。", "tags": ["住宅"], "parentId": "fsic_res", "level": 33, "links": [{"to": "fsic_res", "minutes": 1}, {"to": "fsic_1f", "minutes": 4, "via": "電梯"}]},
+    {"id": "staff_dorm", "name": "四季員工宿舍", "aliases": ["員工宿舍"], "description": "四季國際中心後街的一棟舊樓，租給大樓的員工住。兩人一間，走廊盡頭是共用的浴室和一台投幣洗衣機，牆上貼著各部門的班表。", "tags": ["城市", "住宅"], "links": [{"to": "fsic_1f", "minutes": 8, "via": "步行"}]},
+    {"id": "jinhe_estate", "name": "錦禾小區", "aliases": ["錦禾"], "description": "走路加兩站地鐵就到四季國際中心的普通小區，六層樓的老公寓刷過新漆，樓下有菜市場、早餐店和一座小花園。許多在大樓上班的人租在這裡。", "tags": ["城市", "住宅"], "links": [{"to": "fsic_1f", "minutes": 15, "via": "地鐵"}]},
+    {"id": "uni_teaching", "name": "教學樓", "aliases": ["教室", "上課的教室"], "description": "滬海城市大學的主教學樓，一到四樓是大小教室，走廊有自動販賣機和貼滿社團海報的布告欄。上課鐘一響，樓梯間就空了。", "tags": ["教室"], "parentId": "university", "links": [{"to": "university", "minutes": 3, "via": "步行"}]},
+    {"id": "uni_ad_office", "name": "廣告系辦公室", "aliases": ["系辦", "輔導員辦公室"], "description": "教學樓後面一棟舊樓的二樓，幾張辦公桌擠在一起，牆上掛著學生的得獎作品，桌上有一罐隨便拿的糖。", "tags": ["辦公"], "parentId": "university", "links": [{"to": "university", "minutes": 4, "via": "步行"}]},
+    {"id": "loan_office", "name": "德昌財務", "aliases": ["德昌的辦公室", "西區的財務公司"], "description": "西區一條老街二樓的小公司，門口只有一塊銅牌。前面是茶几和一套皮沙發，後面是保險櫃與一整排文件夾，樓上住人。", "tags": ["城市", "辦公"], "links": [{"to": "fsic_1f", "minutes": 35, "via": "地鐵"}]},
+    {"id": "qinglan_media", "name": "晴嵐傳媒", "aliases": ["晴嵐"], "description": "老廠房改建的直播公司，一排玻璃隔間裡全是補光燈，牆上的大螢幕即時跳著每個帳號的數據。", "tags": ["城市", "辦公", "直播"], "links": [{"to": "fsic_1f", "minutes": 25, "via": "地鐵"}]},
+    {"id": "hometown", "name": "老家縣城", "aliases": ["老家", "縣城"], "description": "離滬海市四個小時車程的小縣城，一條主街，兩排老樓，傍晚廣場上有人跳舞，小吃攤的價錢只有滬海的三分之一。", "tags": ["外地"], "links": [{"to": "fsic_1f", "minutes": 240, "via": "高鐵"}]},
+    {"id": "hometown_garage", "name": "縣城的汽修廠", "aliases": ["汽修廠"], "description": "國道邊的鐵皮廠房，地上全是油漬，門口拴著一隻黃狗，收音機從早開到晚。", "tags": ["店鋪"], "parentId": "hometown", "links": [{"to": "hometown", "minutes": 10, "via": "步行"}]}
+  ],
+  "characters": [],
+  "calendar": { "system": "gregorian", "start": "2025-09-01" },
+  "start": {
+    "locationId": "old_compound",
+    "time": 540,
+    "protagonist": {
+      "name": "林夏",
+      "age": 22,
+      "pronouns": "她",
+      "description": "剛從外地來到滬海的年輕人，大學畢業不久，行李箱還沒完全打開。手頭只剩一個月的房租。"
+    },
+    "npcIds": [],
+    "modules": {
+      "contract": {
+        "contracts": [
+          { "id": "lease_home", "template": "lease_old_compound", "party": "房東", "partyName": "二房東", "subject": "old_compound" }
+        ]
+      },
+      "housing": { "homes": ["old_compound"] },
+      "body": { "stamina": 75, "stress": 35 },
+      "economy": {
+        "accounts": [
+          { "id": "cash", "name": "現金", "kind": "cash", "balance": 300 },
+          { "id": "wechat", "name": "微信錢包", "kind": "wallet", "balance": 150 },
+          { "id": "bank", "name": "銀行卡", "kind": "bank", "balance": 2650 }
+        ],
+        "expenses": [
+          {
+            "id": "rent",
+            "name": "房租",
+            "amount": 2500,
+            "every": "month",
+            "dueDay": -1,
+            "account": "bank",
+            "category": "住房",
+            "locked": true,
+            "ref": "lease_home"
+          },
+          {
+            "id": "utilities",
+            "name": "水電網路通訊",
+            "amount": 400,
+            "every": "month",
+            "dueDay": 15,
+            "account": "bank",
+            "category": "固定雜項",
+            "locked": true
+          }
+        ],
+        "lifestyle": { "food": "frugal", "transport": "public" }
+      },
+      "inventory": {
+        "containers": [
+          {
+            "id": "home_closet",
+            "name": "合租房的衣櫃",
+            "kind": "wardrobe",
+            "location": "old_compound"
+          },
+          {
+            "id": "home_room",
+            "name": "合租房的房間",
+            "kind": "storage",
+            "location": "old_compound"
+          }
+        ],
+        "items": [
+          { "id": "it_tee", "def": "tee", "container": "carried" },
+          { "id": "it_jeans", "def": "jeans", "container": "carried" },
+          {
+            "id": "it_canvas_shoes",
+            "def": "canvas_shoes",
+            "container": "carried"
+          },
+          { "id": "it_sports_bra", "def": "sports_bra", "container": "carried" },
+          { "id": "it_briefs", "def": "briefs", "container": "carried" },
+          { "id": "it_phone", "def": "phone", "container": "carried" },
+          { "id": "it_wallet", "def": "wallet", "container": "carried" },
+          { "id": "it_keys", "def": "keys", "container": "carried" },
+          {
+            "id": "it_white_shirt",
+            "def": "white_shirt",
+            "container": "home_closet"
+          },
+          {
+            "id": "it_black_skirt",
+            "def": "black_skirt",
+            "container": "home_closet"
+          },
+          {
+            "id": "it_nude_stockings",
+            "def": "nude_stockings",
+            "container": "home_closet"
+          },
+          {
+            "id": "it_low_heels",
+            "def": "low_heels",
+            "container": "home_closet"
+          },
+          {
+            "id": "it_beige_trench",
+            "def": "beige_trench",
+            "container": "home_closet"
+          },
+          { "id": "it_lace_bra", "def": "lace_bra", "container": "home_closet" },
+          {
+            "id": "it_lace_panty",
+            "def": "lace_panty",
+            "container": "home_closet"
+          },
+          {
+            "id": "it_pajama_top",
+            "def": "pajama_top",
+            "container": "home_closet"
+          },
+          {
+            "id": "it_pajama_pants",
+            "def": "pajama_pants",
+            "container": "home_closet"
+          },
+          { "id": "it_sundress", "def": "sundress", "container": "home_closet" },
+          { "id": "it_jacket", "def": "jacket", "container": "home_closet" },
+          {
+            "id": "it_commute_bag",
+            "def": "commute_bag",
+            "container": "home_closet"
+          },
+          { "id": "it_tote_bag", "def": "tote_bag", "container": "home_room" },
+          { "id": "it_umbrella", "def": "umbrella", "container": "home_room" },
+          {
+            "id": "it_makeup_pouch",
+            "def": "makeup_pouch",
+            "container": "home_room"
+          },
+          {
+            "id": "it_painkiller",
+            "def": "painkiller",
+            "container": "home_room"
+          },
+          { "id": "it_earbuds", "def": "earbuds", "container": "home_room" }
+        ]
+      },
+      "wardrobe": {
+        "worn": [
+          "it_tee",
+          "it_jeans",
+          "it_canvas_shoes",
+          "it_sports_bra",
+          "it_briefs"
+        ],
+        "presets": [
+          {
+            "id": "pre_work",
+            "name": "上班裝",
+            "items": [
+              "it_white_shirt",
+              "it_black_skirt",
+              "it_nude_stockings",
+              "it_low_heels",
+              "it_lace_bra",
+              "it_lace_panty"
+            ]
+          },
+          {
+            "id": "pre_casual",
+            "name": "休假裝",
+            "items": [
+              "it_tee",
+              "it_jeans",
+              "it_canvas_shoes",
+              "it_sports_bra",
+              "it_briefs"
+            ]
+          },
+          {
+            "id": "pre_sleep",
+            "name": "睡衣",
+            "items": ["it_pajama_top", "it_pajama_pants"]
+          }
+        ]
+      }
+    },
+    "options": [
+      {
+        "id": "student",
+        "label": "學生",
+        "hint": "在滬海城市大學念書，可以挑這學期的選修",
+        "description": "在滬海城市大學念書，廣告系大三，從外地來到滬海的年輕人。行李箱還沒完全打開，手頭的錢不多。",
+        "modules": {
+          "courses": {
+            "school": {
+              "id": "huhai",
+              "note": "廣告系大三"
+            }
+          }
+        },
+        "picks": {
+          "module": "courses",
+          "from": "catalog",
+          "where": "elective",
+          "to": "take",
+          "title": "這學期的選修",
+          "default": [
+            "el_photo",
+            "el_edit"
+          ]
+        }
+      },
+      {
+        "id": "dorm",
+        "label": "住宿舍",
+        "hint": "住進四人間，住宿費比合租便宜得多",
+        "needs": "student",
+        "locationId": "university_dorm",
+        "npcIds": [],
+        "modules": {
+          "housing": {
+            "homes": [
+              "university_dorm"
+            ]
+          },
+          "contract": {
+            "contracts": [
+              {
+                "id": "lease_home",
+                "template": "lease_dorm",
+                "party": "宿管",
+                "subject": "university_dorm"
+              }
+            ]
+          },
+          "economy": {
+            "expenses": [
+              {
+                "id": "rent",
+                "name": "住宿費",
+                "amount": 200,
+                "every": "month",
+                "dueDay": -1,
+                "account": "bank",
+                "category": "住房",
+                "locked": true,
+                "ref": "lease_home"
+              },
+              {
+                "id": "utilities",
+                "name": "手機通訊費",
+                "amount": 60,
+                "every": "month",
+                "dueDay": 15,
+                "account": "bank",
+                "category": "固定雜項",
+                "locked": true
+              }
+            ]
+          },
+          "inventory": {
+            "containers": [
+              {
+                "id": "home_closet",
+                "name": "宿舍的衣櫃",
+                "kind": "wardrobe",
+                "location": "university_dorm"
+              },
+              {
+                "id": "home_room",
+                "name": "宿舍的床位與書桌",
+                "kind": "storage",
+                "location": "university_dorm"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "poor_student",
+        "label": "窮學生",
+        "hint": "學生加住宿舍，錢很緊",
+        "scenario": {
+          "pitch": "大二，助學貸款只夠付學費，家裡幫不上忙，還在等你寄錢回去。"
+        },
+        "includes": [
+          "student",
+          "dorm"
+        ],
+        "description": "主角是滬海城市大學廣告系大二的學生。助學貸款只夠付學費，家裡幫不上忙，還等著主角寄錢回去。白天有課，能打工的時間零零碎碎，住學校四人間，花錢得一筆一筆算。",
+        "opening": "開學第一週的早上，宿舍裡室友還在收拾床鋪，書桌上攤著課表，手機裡躺著一則助學貸款的入帳與扣費通知。",
+        "npcIds": [],
+        "modules": {
+          "courses": {
+            "school": {
+              "id": "huhai",
+              "note": "廣告系大二"
+            }
+          },
+          "economy": {
+            "accounts": [
+              {
+                "id": "cash",
+                "name": "現金",
+                "kind": "cash",
+                "balance": 200
+              },
+              {
+                "id": "wechat",
+                "name": "微信錢包",
+                "kind": "wallet",
+                "balance": 300
+              },
+              {
+                "id": "bank",
+                "name": "銀行卡",
+                "kind": "bank",
+                "balance": 1000
+              }
+            ],
+            "debts": [
+              {
+                "creditor": "助學貸款",
+                "amount": 24000,
+                "note": "畢業後開始還"
+              }
+            ]
+          },
+          "director": {
+            "seeds": [
+              {
+                "day": 2,
+                "text": "系上的學姐來找主角，說四季國際中心 15F 有份兼職，時薪比校內高一倍。"
+              },
+              {
+                "day": 6,
+                "text": "輔導員發訊息約主角聊聊，順便問起家裡的情況。"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "fresh_graduate",
+        "label": "應屆生",
+        "hint": "剛畢業，三條路擺在眼前，適合第一次玩",
+        "scenario": {
+          "pitch": "剛畢業，簡歷投了兩百份，回覆的只有三家，其中一家的辦公室在四季國際中心。"
+        },
+        "description": "主角剛從大學畢業，簡歷投了兩百份，回覆的只有三家，其中一家的辦公室在四季國際中心。租在老小區的合租房，手上有一筆不算多的錢，日子還沒定型。",
+        "opening": "週一早上的合租房裡，熱水器剛輪到主角用完，手機裡躺著幾封剛到的招聘回覆。",
+        "npcIds": [],
+        "modules": {
+          "economy": {
+            "accounts": [
+              {
+                "id": "cash",
+                "name": "現金",
+                "kind": "cash",
+                "balance": 500
+              },
+              {
+                "id": "wechat",
+                "name": "微信錢包",
+                "kind": "wallet",
+                "balance": 800
+              },
+              {
+                "id": "bank",
+                "name": "銀行卡",
+                "kind": "bank",
+                "balance": 3700
+              }
+            ]
+          },
+          "director": {
+            "seeds": [
+              {
+                "day": 1,
+                "text": "雲帆貿易公司發來面試通知，請主角到四季國際中心 15F 面談行政專員。"
+              },
+              {
+                "day": 2,
+                "text": "星橋直播工作室和雲上會所也回了訊息：工作室在找助理，會所在找前台，兩邊都在四季國際中心 15F。"
+              },
+              {
+                "day": 5,
+                "text": "大學時的好友發訊息來，問主角最後選了哪一家。"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "laid_off",
+        "label": "墜落的白領",
+        "hint": "資源最好，開銷也最高",
+        "scenario": {
+          "pitch": "上個月還在濱江金融區寫簡報，這個月被「優化」了。衣櫃裡都是名牌，帳戶只夠兩個月房租。"
+        },
+        "description": "主角上個月還在濱江金融區做簡報，這個月部門裁員，被請走了。衣櫃裡是成套的上班裝與名牌，中檔一室戶月租五千，存款撐不了太久，父母還不知道。",
+        "opening": "週一早上九點，中檔一室戶裡沒有鬧鐘。衣櫃敞著，上班穿的衣服掛得整整齊齊，冰箱門上夾著信用卡帳單。",
+        "locationId": "midtown_flat",
+        "npcIds": [],
+        "modules": {
+          "contract": {
+            "contracts": [
+              {
+                "id": "lease_home",
+                "template": "lease_midtown",
+                "party": "房東",
+                "partyName": "房東",
+                "subject": "midtown_flat"
+              }
+            ]
+          },
+          "housing": {
+            "homes": [
+              "midtown_flat"
+            ]
+          },
+          "economy": {
+            "accounts": [
+              {
+                "id": "cash",
+                "name": "現金",
+                "kind": "cash",
+                "balance": 600
+              },
+              {
+                "id": "wechat",
+                "name": "微信錢包",
+                "kind": "wallet",
+                "balance": 1400
+              },
+              {
+                "id": "bank",
+                "name": "銀行卡",
+                "kind": "bank",
+                "balance": 10000
+              }
+            ],
+            "expenses": [
+              {
+                "id": "rent",
+                "name": "房租",
+                "amount": 5000,
+                "every": "month",
+                "dueDay": -1,
+                "account": "bank",
+                "category": "住房",
+                "locked": true,
+                "ref": "lease_home"
+              }
+            ],
+            "debts": [
+              {
+                "creditor": "信用卡",
+                "amount": 21600,
+                "note": "分十二期，每月 ¥1,800"
+              }
+            ]
+          },
+          "inventory": {
+            "containers": [
+              {
+                "id": "home_closet",
+                "name": "一室戶的衣櫃",
+                "kind": "wardrobe",
+                "location": "midtown_flat"
+              },
+              {
+                "id": "home_room",
+                "name": "一室戶的房間",
+                "kind": "storage",
+                "location": "midtown_flat"
+              }
+            ],
+            "items": [
+              {
+                "id": "it_slacks",
+                "def": "slacks",
+                "container": "home_closet"
+              },
+              {
+                "id": "it_blouse",
+                "def": "blouse",
+                "container": "home_closet"
+              },
+              {
+                "id": "it_high_heels",
+                "def": "high_heels",
+                "container": "home_closet"
+              },
+              {
+                "id": "it_evening_dress",
+                "def": "evening_dress",
+                "container": "home_closet"
+              },
+              {
+                "id": "it_belt",
+                "def": "belt",
+                "container": "home_closet"
+              },
+              {
+                "id": "it_silk_scarf",
+                "def": "silk_scarf",
+                "container": "home_closet"
+              },
+              {
+                "id": "it_earrings",
+                "def": "earrings",
+                "container": "home_closet"
+              },
+              {
+                "id": "it_designer_bag",
+                "def": "designer_bag",
+                "container": "home_closet"
+              },
+              {
+                "id": "it_designer_coat",
+                "def": "designer_coat",
+                "container": "home_closet"
+              }
+            ]
+          },
+          "director": {
+            "seeds": [
+              {
+                "day": 2,
+                "text": "以前的同事發訊息，約主角到四季國際中心坐坐。"
+              },
+              {
+                "day": 7,
+                "text": "父母打電話來，問起主角最近工作怎麼樣。"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "newcomer",
+        "label": "來滬投奔",
+        "hint": "借住在樓裡，沒有租約",
+        "scenario": {
+          "pitch": "從小鎮來滬海，投奔在大城市「混得很好」的老鄉姐姐。她住在四季中心 23 樓。"
+        },
+        "description": "主角剛從老家小鎮來到滬海，投奔同鄉的姐姐，借住在四季國際中心 23F 的小開間裡，每月貼補八百塊房租。身上帶的錢不多，對城裡的規矩還很生疏。",
+        "opening": "行李箱還堆在 2312 的門邊，沙發上鋪著借來的被子，窗外對面樓的招牌還沒熄。",
+        "locationId": "fsic_2312",
+        "npcIds": [],
+        "modules": {
+          "contract": {
+            "contracts": null
+          },
+          "housing": {
+            "homes": [
+              "fsic_2312"
+            ]
+          },
+          "economy": {
+            "accounts": [
+              {
+                "id": "cash",
+                "name": "現金",
+                "kind": "cash",
+                "balance": 300
+              },
+              {
+                "id": "wechat",
+                "name": "微信錢包",
+                "kind": "wallet",
+                "balance": 500
+              },
+              {
+                "id": "bank",
+                "name": "銀行卡",
+                "kind": "bank",
+                "balance": 1200
+              }
+            ],
+            "expenses": [
+              {
+                "id": "rent",
+                "name": "貼補房租",
+                "amount": 800,
+                "every": "month",
+                "dueDay": -1,
+                "account": "bank",
+                "category": "住房",
+                "locked": true
+              }
+            ]
+          },
+          "inventory": {
+            "containers": [
+              {
+                "id": "home_closet",
+                "name": "2312 裡分到的衣架",
+                "kind": "wardrobe",
+                "location": "fsic_2312"
+              },
+              {
+                "id": "home_room",
+                "name": "2312 的沙發邊",
+                "kind": "storage",
+                "location": "fsic_2312"
+              }
+            ],
+            "items": [
+              {
+                "id": "it_card_resident",
+                "def": "card_resident",
+                "container": "carried"
+              }
+            ]
+          },
+          "director": {
+            "seeds": [
+              {
+                "day": 2,
+                "text": "同鄉的姐姐凌晨才回到住處，說起工作只笑笑帶過。"
+              },
+              {
+                "day": 6,
+                "text": "有人敲 2312 的門要找同鄉的姐姐，而她不在屋裡。"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "in_debt",
+        "label": "背債者",
+        "hint": "高壓開局，有明確的還款期限",
+        "scenario": {
+          "pitch": "家人做生意失敗，留下一筆債。催收電話已經打到你的通訊錄裡了。"
+        },
+        "description": "家裡做生意失敗，留下八萬塊欠款，三個月後到期。主角租在老小區的合租房單間，手頭很緊，債主是德昌財務，弟弟還在老家等消息。",
+        "opening": "合租房的單間裡，手機螢幕亮著一條還款提醒，寫著八萬塊和一個日期。隔壁傳來室友出門的聲音。",
+        "npcIds": [],
+        "modules": {
+          "economy": {
+            "accounts": [
+              {
+                "id": "cash",
+                "name": "現金",
+                "kind": "cash",
+                "balance": 200
+              },
+              {
+                "id": "wechat",
+                "name": "微信錢包",
+                "kind": "wallet",
+                "balance": 100
+              },
+              {
+                "id": "bank",
+                "name": "銀行卡",
+                "kind": "bank",
+                "balance": 1200
+              }
+            ],
+            "debts": [
+              {
+                "creditor": "德昌財務",
+                "amount": 80000,
+                "due": "2025-12-01",
+                "note": "家裡做生意留下的欠款"
+              }
+            ]
+          },
+          "director": {
+            "seeds": [
+              {
+                "day": 2,
+                "text": "德昌財務的老闆打電話來，說自己認識人，給了一個四季國際中心 15F 的聯絡方式。"
+              },
+              {
+                "day": 8,
+                "text": "催款的電話打到了室友那裡。"
+              }
+            ]
+          }
+        }
+      },
+      {"id": "revoked_streamer", "label": "被收號的主播", "hint": "老手開局，重新選一家", "scenario": {"pitch": "前公司解約，帳號歸公司，三十萬粉絲一夜歸零，還欠了一筆違約金。唯一剩下的，是直播的手感。"}, "description": "主角在晴嵐傳媒播了兩年，解約後帳號留在公司，三十萬粉絲帶不走，還要分期還違約金。租住在四季國際中心 22F 的小開間，租約只剩一個月。看得懂合約裡的彎彎繞繞。", "opening": "下午的 2209，補光燈還架在桌邊沒有拆。手機裡的舊帳號登不進去了，聊天列表最上面是一條老觀眾的私訊。", "locationId": "fsic_2209", "npcIds": [], "modules": {"contract": {"contracts": [{"id": "lease_home", "template": "lease_2209", "party": "房東", "partyName": "房東", "subject": "fsic_2209", "termDays": 30}]}, "housing": {"homes": ["fsic_2209"]}, "economy": {"accounts": [{"id": "cash", "name": "現金", "kind": "cash", "balance": 300}, {"id": "wechat", "name": "微信錢包", "kind": "wallet", "balance": 700}, {"id": "bank", "name": "銀行卡", "kind": "bank", "balance": 5000}], "expenses": [{"id": "rent", "name": "房租", "amount": 3500, "every": "month", "dueDay": -1, "account": "bank", "category": "住房", "locked": true, "ref": "lease_home"}], "debts": [{"creditor": "晴嵐傳媒", "amount": 12000, "note": "解約違約金，分十二期，每月 ¥1,000"}]}, "inventory": {"containers": [{"id": "home_closet", "name": "2209 的衣櫃", "kind": "wardrobe", "location": "fsic_2209"}, {"id": "home_room", "name": "2209 的房間", "kind": "storage", "location": "fsic_2209"}], "items": [{"id": "it_card_resident", "def": "card_resident", "container": "carried"}]}, "platform": {"accounts": [{"platform": "douyin", "name": "梔子晚安", "fans": 300000, "stopped": {"until": null, "why": "合約結束，帳號歸公司"}, "regulars": [{"name": "深海路燈", "last": 0, "times": 40}, {"name": "橘皮不苦", "last": 0, "times": 18}, {"name": "阿豆在加班", "last": 0, "times": 9}]}]}, "skills": {"items": [{"name": "鏡頭前的手感", "note": "開播就進得了狀態，接話、帶氣氛、冷場救得回來", "bonus": [{"to": "stream", "level": 3}]}]}, "director": {"seeds": [{"day": 2, "text": "星橋直播工作室的運營發訊息，約主角到 15F 坐坐，聊聊簽約。"}, {"day": 4, "text": "棉花糖直播間的老闆託人帶話，想請主角吃頓飯，聊聊要不要來。"}, {"day": 7, "text": "常來的老觀眾又發來私訊，問主角什麼時候再開播。"}, {"day": 14, "text": "前公司的運營發訊息，提醒違約金這一期該付了。"}, {"day": 23, "text": "房東發訊息，說 2209 的租約快到期了，問續不續。"}]}}},
+      {
+        "id": "clothes_female",
+        "label": "女裝",
+        "group": "起始衣物",
+        "pronouns": [
+          "她"
+        ]
+      },
+      {
+        "id": "clothes_male",
+        "label": "男裝",
+        "group": "起始衣物",
+        "pronouns": [
+          "他"
+        ],
+        "modules": {
+          "inventory": {
+            "items": [
+              {
+                "id": "it_black_skirt",
+                "remove": true
+              },
+              {
+                "id": "it_nude_stockings",
+                "remove": true
+              },
+              {
+                "id": "it_low_heels",
+                "remove": true
+              },
+              {
+                "id": "it_lace_bra",
+                "remove": true
+              },
+              {
+                "id": "it_lace_panty",
+                "remove": true
+              },
+              {
+                "id": "it_sundress",
+                "remove": true
+              },
+              {
+                "id": "it_sports_bra",
+                "remove": true
+              },
+              {
+                "id": "it_blouse",
+                "remove": true
+              },
+              {
+                "id": "it_high_heels",
+                "remove": true
+              },
+              {
+                "id": "it_evening_dress",
+                "remove": true
+              },
+              {
+                "id": "it_silk_scarf",
+                "remove": true
+              },
+              {
+                "id": "it_earrings",
+                "remove": true
+              },
+              {
+                "id": "it_undershirt",
+                "def": "undershirt",
+                "container": "home_closet"
+              },
+              {
+                "id": "it_slacks",
+                "def": "slacks",
+                "container": "home_closet"
+              },
+              {
+                "id": "it_dress_socks",
+                "def": "dress_socks",
+                "container": "home_closet"
+              },
+              {
+                "id": "it_leather_shoes",
+                "def": "leather_shoes",
+                "container": "home_closet"
+              }
+            ]
+          },
+          "wardrobe": {
+            "worn": [
+              "it_tee",
+              "it_jeans",
+              "it_canvas_shoes",
+              "it_briefs"
+            ],
+            "presets": [
+              {
+                "id": "pre_work",
+                "name": "上班裝",
+                "items": [
+                  "it_white_shirt",
+                  "it_slacks",
+                  "it_dress_socks",
+                  "it_leather_shoes",
+                  "it_undershirt",
+                  "it_briefs"
+                ]
+              },
+              {
+                "id": "pre_casual",
+                "name": "休假裝",
+                "items": [
+                  "it_tee",
+                  "it_jeans",
+                  "it_canvas_shoes",
+                  "it_briefs"
+                ]
+              }
+            ]
+          }
+        },
+        "variants": {
+          "laid_off": {
+            "inventory": {
+              "items": [
+                {
+                  "id": "it_suit_jacket",
+                  "def": "suit_jacket",
+                  "container": "home_closet"
+                },
+                {
+                  "id": "it_tie",
+                  "def": "tie",
+                  "container": "home_closet"
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "id": "clothes_both",
+        "label": "兩種都有",
+        "group": "起始衣物",
+        "modules": {
+          "inventory": {
+            "items": [
+              {
+                "id": "it_undershirt",
+                "def": "undershirt",
+                "container": "home_closet"
+              },
+              {
+                "id": "it_slacks",
+                "def": "slacks",
+                "container": "home_closet"
+              },
+              {
+                "id": "it_dress_socks",
+                "def": "dress_socks",
+                "container": "home_closet"
+              },
+              {
+                "id": "it_leather_shoes",
+                "def": "leather_shoes",
+                "container": "home_closet"
+              }
+            ]
+          },
+          "wardrobe": {
+            "worn": [
+              "it_tee",
+              "it_jeans",
+              "it_canvas_shoes",
+              "it_briefs"
+            ],
+            "presets": [
+              {
+                "id": "pre_work",
+                "name": "上班裝（女裝）",
+                "items": [
+                  "it_white_shirt",
+                  "it_black_skirt",
+                  "it_nude_stockings",
+                  "it_low_heels",
+                  "it_lace_bra",
+                  "it_lace_panty"
+                ]
+              },
+              {
+                "id": "pre_casual",
+                "name": "休假裝（女裝）",
+                "items": [
+                  "it_tee",
+                  "it_jeans",
+                  "it_canvas_shoes",
+                  "it_sports_bra",
+                  "it_briefs"
+                ]
+              },
+              {
+                "id": "pre_work_m",
+                "name": "上班裝（男裝）",
+                "items": [
+                  "it_white_shirt",
+                  "it_slacks",
+                  "it_dress_socks",
+                  "it_leather_shoes",
+                  "it_undershirt",
+                  "it_briefs"
+                ]
+              },
+              {
+                "id": "pre_casual_m",
+                "name": "休假裝（男裝）",
+                "items": [
+                  "it_tee",
+                  "it_jeans",
+                  "it_canvas_shoes",
+                  "it_briefs"
+                ]
+              }
+            ]
+          }
+        },
+        "variants": {
+          "laid_off": {
+            "inventory": {
+              "items": [
+                {
+                  "id": "it_suit_jacket",
+                  "def": "suit_jacket",
+                  "container": "home_closet"
+                },
+                {
+                  "id": "it_tie",
+                  "def": "tie",
+                  "container": "home_closet"
+                }
+              ]
+            }
+          }
+        }
+      }
+    ],
+    "numbers": [
+      { "id": "bank", "label": "銀行卡裡的錢", "module": "economy", "list": "accounts", "item": "bank", "key": "balance", "min": 0, "max": 1000000 }
+    ]
+  },
+  "modules": {
+    "body": {
+      "bands": {
+        "stamina": [
+          { "min": 0, "label": "筋疲力盡" },
+          { "min": 21, "label": "疲憊" },
+          { "min": 51, "label": "尚可" },
+          { "min": 81, "label": "精神很好" }
+        ],
+        "stress": [
+          { "min": 0, "label": "平靜" },
+          { "min": 30, "label": "有點緊繃" },
+          { "min": 60, "label": "壓力很大" },
+          { "min": 85, "label": "快撐不住" }
+        ]
+      },
+      "sleep": {
+        "perHour": 10,
+        "wake": "07:00",
+        "stressPenaltyAt": 70,
+        "stressPenalty": 0.7
+      },
+      "slump": {
+        "resetTo": 60,
+        "tag": "擺爛",
+        "blocks": []
+      },
+      "exhausted": { "tag": "精疲力盡" },
+      "defaultHours": 24,
+      "statusTemplates": [
+        {
+          "id": "hangover",
+          "name": "宿醉",
+          "aliases": ["宿醉未醒"],
+          "description": "頭痛、口乾、反應遲鈍；吃解酒藥或多喝水、睡一覺會好些。",
+          "hours": 12,
+          "staminaMax": -20,
+          "look": "眼睛浮腫、帶著酒氣",
+          "visible": true
+        },
+        {
+          "id": "cold",
+          "name": "感冒",
+          "aliases": ["著涼"],
+          "description": "鼻塞、喉嚨痛、渾身無力；休息與吃藥會好得比較快。",
+          "hours": 72,
+          "staminaMax": -15,
+          "look": "鼻子紅、說話帶鼻音",
+          "visible": true
+        },
+        {
+          "id": "lumbar_strain",
+          "name": "腰肌勞損",
+          "aliases": ["腰痛"],
+          "description": "久站或久坐後腰部痠痛，需要治療與休養；睡覺的恢復打折。",
+          "untilTreated": true,
+          "recovery": -5,
+          "visible": false
+        },
+        {
+          "id": "injured",
+          "name": "受傷",
+          "aliases": ["傷勢"],
+          "description": "身上有傷，需要處理與治療才會好；行動明顯受影響。",
+          "untilTreated": true,
+          "staminaMax": -30,
+          "look": "動作小心翼翼，看得出有傷",
+          "visible": true
+        },
+        {
+          "id": "std_generic",
+          "name": "感染",
+          "aliases": ["身體不適"],
+          "description": "身體出現不適症狀，需要就醫檢查與治療；拖著會讓人心神不寧。",
+          "untilTreated": true,
+          "stressDaily": 10,
+          "visible": false
+        },
+        {
+          "id": "post_op",
+          "name": "術後恢復",
+          "aliases": ["術後"],
+          "description": "手術後的恢復期，體力下降，休息幾天會慢慢好。",
+          "hours": 168,
+          "staminaMax": -20,
+          "look": "動作緩慢，臉色偏白",
+          "visible": true
+        },
+        {
+          "id": "sunburn",
+          "name": "曬傷",
+          "description": "皮膚紅腫刺痛，過幾天會退。",
+          "hours": 72,
+          "staminaMax": -5,
+          "look": "皮膚發紅",
+          "visible": true
+        },
+        {
+          "id": "sprain",
+          "name": "扭傷",
+          "description": "腳踝或手腕扭到，走動時會痛，休養幾天會好。",
+          "hours": 96,
+          "staminaMax": -10,
+          "look": "走路一跛一跛",
+          "visible": true
+        },
+        {
+          "id": "insomnia",
+          "name": "失眠",
+          "description": "翻來覆去睡不著，睡了也睡不沉。",
+          "hours": 72,
+          "recovery": -10,
+          "stressDaily": 3,
+          "look": "黑眼圈明顯",
+          "visible": true
+        },
+        {
+          "id": "hoarse",
+          "name": "嗓子啞了",
+          "aliases": ["聲音沙啞"],
+          "description": "說話沙啞，講久了會痛。",
+          "hours": 48,
+          "look": "聲音沙啞",
+          "visible": true
+        }
+      ]
+    },
+    "economy": {
+      "payday": 28,
+      "currency": { "prefix": "¥", "suffix": "" },
+      "payOrder": ["wallet", "bank", "cash"],
+      "livingOrder": ["wallet", "cash", "bank"],
+      "billOrder": ["bank", "wallet", "cash"],
+      "fineOrder": ["cash", "wallet", "bank"],
+      "lifestyle": {
+        "food": [
+          { "id": "frugal", "name": "極限節約", "monthly": 1200, "recovery": 0.9 },
+          { "id": "standard", "name": "日常標準", "monthly": 2500 },
+          { "id": "social", "name": "社交達人", "monthly": 5000 }
+        ],
+        "transport": [
+          { "id": "public", "name": "公共交通", "monthly": 300 },
+          { "id": "mixed", "name": "公共交通＋偶爾網約車", "monthly": 800 },
+          { "id": "car", "name": "駕車出行", "monthly": 2000 }
+        ]
+      },
+      "lifestyleNames": { "food": "飲食", "transport": "交通" },
+      "majorAmount": 3000,
+      "overdueStress": 10,
+      "billLookaheadDays": 7,
+      "wealthBands": [
+        { "min": 0, "label": "身無分文" },
+        { "min": 1, "label": "捉襟見肘" },
+        { "min": 5000, "label": "勉強過活" },
+        { "min": 20000, "label": "手頭寬裕" },
+        { "min": 100000, "label": "小有積蓄" }
+      ],
+      "personalLoan": { "minScore": -20, "yuanPerPoint": 100 }
+    },
+    "inventory": {
+      "marks": [
+        { "id": "wet", "name": "濕了", "hours": 3, "cleared": "乾了" },
+        { "id": "dirty", "name": "髒了", "washable": true, "cleared": "洗乾淨了" },
+        { "id": "damaged", "name": "破了" },
+        { "id": "stained", "name": "沾了污漬", "washable": true, "cleared": "洗乾淨了" }
+      ],
+      "items": [
+        {
+          "id": "tee",
+          "name": "快時尚的 T 恤",
+          "aliases": ["T 恤", "T恤"],
+          "description": "棉質圓領 T 恤，洗過很多次，領口有點鬆。",
+          "price": 99,
+          "components": {
+            "wearable": {
+              "slot": "top",
+              "formality": 20,
+              "exposure": 0,
+              "style": ["休閒"]
+            }
+          }
+        },
+        {
+          "id": "jeans",
+          "name": "牛仔褲",
+          "description": "藍色直筒牛仔褲，膝蓋處微微泛白。",
+          "price": 199,
+          "components": {
+            "wearable": {
+              "slot": "bottom",
+              "formality": 25,
+              "exposure": 0,
+              "style": ["休閒"]
+            }
+          }
+        },
+        {
+          "id": "canvas_shoes",
+          "name": "帆布鞋",
+          "description": "白色低筒帆布鞋，鞋頭有些磨損。",
+          "price": 159,
+          "components": {
+            "wearable": {
+              "slot": "shoes",
+              "formality": 20,
+              "exposure": 0,
+              "style": ["休閒"]
+            }
+          }
+        },
+        {
+          "id": "sports_bra",
+          "name": "運動內衣",
+          "aliases": ["內衣"],
+          "description": "無鋼圈的棉質運動內衣，日常穿著舒服。",
+          "price": 89,
+          "components": {
+            "wearable": {
+              "slot": "underwear_top",
+              "formality": 0,
+              "exposure": 5,
+              "style": ["運動", "日常"]
+            }
+          }
+        },
+        {
+          "id": "briefs",
+          "name": "棉質內褲",
+          "aliases": ["內褲"],
+          "description": "素色棉質內褲。",
+          "price": 39,
+          "components": {
+            "wearable": {
+              "slot": "underwear_bottom",
+              "formality": 0,
+              "exposure": 0,
+              "style": ["日常"]
+            }
+          }
+        },
+        {
+          "id": "white_shirt",
+          "name": "白色襯衫",
+          "description": "挺括的白色襯衫，適合面試與上班。",
+          "price": 259,
+          "components": {
+            "wearable": {
+              "slot": "top",
+              "formality": 70,
+              "exposure": 0,
+              "style": ["正式", "通勤"]
+            }
+          }
+        },
+        {
+          "id": "black_skirt",
+          "name": "黑色窄裙",
+          "description": "膝上一點的黑色窄裙，剪裁俐落。",
+          "price": 299,
+          "components": {
+            "wearable": {
+              "slot": "bottom",
+              "formality": 70,
+              "exposure": 5,
+              "style": ["正式", "通勤"]
+            }
+          }
+        },
+        {
+          "id": "nude_stockings",
+          "name": "肉色絲襪",
+          "description": "薄款肉色絲襪，容易勾絲。",
+          "price": 39,
+          "components": {
+            "wearable": {
+              "slot": "legwear",
+              "formality": 60,
+              "exposure": 0,
+              "style": ["正式"]
+            },
+            "stackable": true
+          }
+        },
+        {
+          "id": "low_heels",
+          "glyph": "👠",
+          "name": "低跟鞋",
+          "aliases": ["低跟鞋"],
+          "description": "黑色三公分低跟鞋，面試用。",
+          "price": 329,
+          "components": {
+            "wearable": {
+              "slot": "shoes",
+              "formality": 65,
+              "exposure": 0,
+              "style": ["正式", "通勤"]
+            }
+          }
+        },
+        {
+          "id": "beige_trench",
+          "name": "米色風衣",
+          "aliases": ["風衣"],
+          "description": "中長款米色風衣，腰間有綁帶。",
+          "price": 599,
+          "components": {
+            "wearable": {
+              "slot": "outerwear",
+              "formality": 65,
+              "exposure": -5,
+              "style": ["正式", "通勤"]
+            }
+          }
+        },
+        {
+          "id": "lace_bra",
+          "name": "成對的內衣（上）",
+          "description": "與內褲成對的素雅內衣，淺色。",
+          "price": 169,
+          "components": {
+            "wearable": {
+              "slot": "underwear_top",
+              "formality": 0,
+              "exposure": 10,
+              "style": ["成對內衣"]
+            }
+          }
+        },
+        {
+          "id": "lace_panty",
+          "name": "成對的內褲（下）",
+          "description": "與內衣成對的素雅內褲，淺色。",
+          "price": 89,
+          "components": {
+            "wearable": {
+              "slot": "underwear_bottom",
+              "formality": 0,
+              "exposure": 10,
+              "style": ["成對內衣"]
+            }
+          }
+        },
+        {
+          "id": "pajama_top",
+          "name": "睡衣上衣",
+          "description": "寬鬆的棉質睡衣上衣。",
+          "price": 129,
+          "components": {
+            "wearable": {
+              "slot": "top",
+              "formality": 5,
+              "exposure": 5,
+              "style": ["居家"]
+            }
+          }
+        },
+        {
+          "id": "pajama_pants",
+          "name": "睡衣褲",
+          "description": "與上衣成套的棉質睡褲。",
+          "price": 129,
+          "components": {
+            "wearable": {
+              "slot": "bottom",
+              "formality": 5,
+              "exposure": 0,
+              "style": ["居家"]
+            }
+          }
+        },
+        {
+          "id": "sundress",
+          "name": "連身洋裝",
+          "aliases": ["洋裝"],
+          "description": "碎花連身洋裝，過膝長度，適合休假。",
+          "price": 399,
+          "components": {
+            "wearable": {
+              "slot": "dress",
+              "formality": 45,
+              "exposure": 5,
+              "style": ["可愛", "休閒"]
+            }
+          }
+        },
+        {
+          "id": "jacket",
+          "name": "薄外套",
+          "aliases": ["外套"],
+          "description": "淺卡其色薄外套，有口袋。",
+          "price": 359,
+          "components": {
+            "wearable": {
+              "slot": "outerwear",
+              "formality": 35,
+              "exposure": -5,
+              "style": ["休閒"]
+            }
+          }
+        },
+        {
+          "id": "tote_bag",
+          "name": "帆布包",
+          "aliases": ["帆布包"],
+          "description": "素色帆布托特包，容量夠大。",
+          "price": 89,
+          "components": {
+            "wearable": {
+              "slot": "bag",
+              "formality": 25,
+              "exposure": 0,
+              "style": ["休閒"]
+            }
+          }
+        },
+        {
+          "id": "commute_bag",
+          "name": "通勤包",
+          "description": "黑色人造皮革通勤包，放得下電腦。",
+          "price": 499,
+          "components": {
+            "wearable": {
+              "slot": "bag",
+              "formality": 65,
+              "exposure": 0,
+              "style": ["正式", "通勤"]
+            }
+          }
+        },
+        {
+          "id": "knit_top",
+          "name": "針織上衣",
+          "description": "柔軟的針織上衣，顏色溫和。",
+          "price": 229,
+          "components": {
+            "wearable": {
+              "slot": "top",
+              "formality": 45,
+              "exposure": 0,
+              "style": ["休閒", "可愛"]
+            }
+          }
+        },
+        {
+          "id": "blouse",
+          "name": "雪紡襯衫",
+          "description": "輕薄的雪紡襯衫，帶點垂墜感。",
+          "price": 269,
+          "components": {
+            "wearable": {
+              "slot": "top",
+              "formality": 55,
+              "exposure": 5,
+              "style": ["通勤", "可愛"]
+            }
+          }
+        },
+        {
+          "id": "crop_top",
+          "name": "露臍短上衣",
+          "description": "短版上衣，露出腰線。",
+          "price": 149,
+          "components": {
+            "wearable": {
+              "slot": "top",
+              "formality": 15,
+              "exposure": 15,
+              "style": ["性感", "休閒"]
+            }
+          }
+        },
+        {
+          "id": "mini_skirt",
+          "name": "短裙",
+          "description": "及大腿的短裙。",
+          "price": 199,
+          "components": {
+            "wearable": {
+              "slot": "bottom",
+              "formality": 25,
+              "exposure": 15,
+              "style": ["可愛", "性感"]
+            }
+          }
+        },
+        {
+          "id": "slacks",
+          "name": "西裝褲",
+          "description": "九分直筒西裝褲。",
+          "price": 329,
+          "components": {
+            "wearable": {
+              "slot": "bottom",
+              "formality": 75,
+              "exposure": 0,
+              "style": ["正式", "通勤"]
+            }
+          }
+        },
+        {
+          "id": "high_heels",
+          "glyph": "👠",
+          "name": "高跟鞋",
+          "description": "七公分細跟高跟鞋。",
+          "price": 459,
+          "components": {
+            "wearable": {
+              "slot": "shoes",
+              "formality": 70,
+              "exposure": 5,
+              "style": ["正式", "性感"]
+            }
+          }
+        },
+        {
+          "id": "sneakers",
+          "name": "運動鞋",
+          "description": "輕量的慢跑鞋。",
+          "price": 399,
+          "components": {
+            "wearable": {
+              "slot": "shoes",
+              "formality": 15,
+              "exposure": 0,
+              "style": ["運動"]
+            }
+          }
+        },
+        {
+          "id": "sports_top",
+          "name": "運動上衣",
+          "description": "排汗材質的運動上衣。",
+          "price": 149,
+          "components": {
+            "wearable": {
+              "slot": "top",
+              "formality": 10,
+              "exposure": 5,
+              "style": ["運動"]
+            }
+          }
+        },
+        {
+          "id": "sports_leggings",
+          "name": "運動緊身褲",
+          "description": "高彈力的運動緊身褲。",
+          "price": 179,
+          "components": {
+            "wearable": {
+              "slot": "bottom",
+              "formality": 10,
+              "exposure": 10,
+              "style": ["運動"]
+            }
+          }
+        },
+        {
+          "id": "evening_dress",
+          "name": "晚宴小禮服",
+          "aliases": ["小禮服"],
+          "description": "貼身的黑色小禮服，適合夜間場合。",
+          "price": 1299,
+          "components": {
+            "wearable": {
+              "slot": "dress",
+              "formality": 85,
+              "exposure": 20,
+              "style": ["正式", "性感"]
+            }
+          }
+        },
+        {
+          "id": "silk_scarf",
+          "glyph": "🧣",
+          "name": "絲巾",
+          "description": "印花絲巾，可繫在脖子或包上。",
+          "price": 129,
+          "components": {
+            "wearable": {
+              "slot": "accessory_neck",
+              "formality": 50,
+              "exposure": 0,
+              "style": ["正式", "可愛"]
+            }
+          }
+        },
+        {
+          "id": "earrings",
+          "glyph": "💎",
+          "name": "耳環",
+          "description": "細巧的金屬耳環。",
+          "price": 79,
+          "components": {
+            "wearable": {
+              "slot": "accessory_ear",
+              "formality": 50,
+              "exposure": 0,
+              "style": ["可愛"]
+            }
+          }
+        },
+        {
+          "id": "bracelet",
+          "glyph": "📿",
+          "name": "手鍊",
+          "description": "細鏈手鍊。",
+          "price": 99,
+          "components": {
+            "wearable": {
+              "slot": "accessory_hand",
+              "formality": 40,
+              "exposure": 0,
+              "style": ["可愛"]
+            }
+          }
+        },
+        {
+          "id": "belt",
+          "glyph": "🪢",
+          "name": "皮帶",
+          "description": "黑色細皮帶。",
+          "price": 119,
+          "components": {
+            "wearable": {
+              "slot": "accessory_waist",
+              "formality": 60,
+              "exposure": 0,
+              "style": ["正式"]
+            }
+          }
+        },
+        {
+          "id": "painkiller",
+          "glyph": "💊",
+          "name": "止痛藥",
+          "description": "成藥止痛藥，緩解頭痛與痠痛。",
+          "price": 25,
+          "components": {
+            "consumable": { "stamina": 5 },
+            "stackable": true
+          }
+        },
+        {
+          "id": "hangover_pill",
+          "glyph": "💊",
+          "name": "解酒藥",
+          "description": "宿醉時吃的成藥。",
+          "price": 35,
+          "components": {
+            "consumable": { "stamina": 3 },
+            "stackable": true
+          }
+        },
+        {
+          "id": "coffee",
+          "glyph": "☕",
+          "name": "咖啡",
+          "description": "一杯熱的美式咖啡。",
+          "price": 18,
+          "components": {
+            "consumable": { "stamina": 10 },
+            "stackable": true
+          }
+        },
+        {
+          "id": "rice_ball",
+          "glyph": "🍙",
+          "name": "便利店飯糰",
+          "description": "便利店的飯糰，微波過還是熱的。",
+          "price": 8,
+          "components": {
+            "consumable": { "stamina": 8 },
+            "stackable": true
+          }
+        },
+        {
+          "id": "energy_drink",
+          "name": "能量飲料",
+          "description": "高咖啡因的能量飲料，喝完有點心悸。",
+          "price": 12,
+          "components": {
+            "consumable": { "stamina": 15, "stress": 3 },
+            "stackable": true
+          }
+        },
+        {
+          "id": "phone",
+          "glyph": "📱",
+          "name": "手機",
+          "aliases": ["電話"],
+          "description": "智慧型手機，螢幕有一道細細的裂痕。",
+          "price": 2999
+        },
+        {
+          "id": "wallet",
+          "glyph": "👛",
+          "name": "錢包",
+          "description": "摺疊短夾，裡面有一些零錢。",
+          "price": 129
+        },
+        {
+          "id": "keys",
+          "glyph": "🔑",
+          "name": "合租鑰匙",
+          "description": "合租房的大門鑰匙與房間鑰匙，串在同一個圈上。",
+          "price": 10
+        },
+        { "id": "umbrella", "glyph": "☂️", "name": "雨傘", "description": "摺疊雨傘。", "price": 39 },
+        {
+          "id": "makeup_pouch",
+          "glyph": "💄",
+          "name": "化妝包",
+          "description": "裝著基本化妝品與保養品的小包。",
+          "price": 149,
+          "components": { "giftable": true }
+        },
+        {
+          "id": "earbuds",
+          "glyph": "🎧",
+          "name": "耳機",
+          "description": "有線耳機。",
+          "price": 199,
+          "components": { "giftable": true }
+        },
+        {
+          "id": "notebook",
+          "glyph": "📓",
+          "name": "筆記本",
+          "description": "可以隨手記東西的小本子。",
+          "price": 25,
+          "components": { "giftable": true }
+        },
+        {
+          "id": "card_resident",
+          "glyph": "💳",
+          "name": "住戶門禁卡",
+          "aliases": ["住戶卡", "門禁卡"],
+          "description": "四季國際中心居住層的住戶門禁卡，刷了才能在居住層停靠。",
+          "components": {
+            "access": {
+              "grants": ["resident"]
+            }
+          }
+        },
+        {
+          "id": "card_hotel",
+          "glyph": "💳",
+          "name": "酒店房卡",
+          "aliases": ["房卡"],
+          "description": "四季國際中心酒店樓層的房卡，刷了才能到客房樓層。",
+          "components": {
+            "access": {
+              "grants": ["hotel_guest"]
+            }
+          }
+        },
+        {
+          "id": "card_high",
+          "glyph": "💳",
+          "name": "高區住戶卡",
+          "aliases": ["高區卡"],
+          "description": "四季國際中心高區的住戶卡，也能進居住層。",
+          "components": {
+            "access": {
+              "grants": ["high_zone", "resident"]
+            }
+          }
+        },
+        {
+          "id": "card_b3",
+          "glyph": "💳",
+          "name": "B3 會員卡",
+          "aliases": ["塞壬會員卡"],
+          "description": "塞壬生命美學中心的會員卡，刷了才能進 B3 會員區。",
+          "components": {
+            "access": {
+              "grants": ["b3_member"]
+            }
+          }
+        },
+        {
+          "id": "designer_bag",
+          "name": "舊季名牌皮包",
+          "description": "前兩年買的名牌皮包，邊角有點磨，五金還亮。",
+          "price": 6800,
+          "components": {
+            "wearable": {
+              "slot": "bag",
+              "formality": 80,
+              "exposure": 0,
+              "style": [
+                "正式",
+                "通勤"
+              ]
+            }
+          }
+        },
+        {
+          "id": "designer_coat",
+          "name": "名牌羊毛大衣",
+          "description": "剪裁很好的羊毛大衣，乾洗店的吊牌還沒拆。",
+          "price": 4600,
+          "components": {
+            "wearable": {
+              "slot": "outerwear",
+              "formality": 80,
+              "exposure": 0,
+              "style": [
+                "正式",
+                "通勤"
+              ]
+            }
+          }
+        },
+        {
+          "id": "undershirt",
+          "name": "白色汗衫",
+          "aliases": [
+            "汗衫"
+          ],
+          "description": "貼身的棉質汗衫，穿在襯衫裡面。",
+          "price": 49,
+          "components": {
+            "wearable": {
+              "slot": "underwear_top",
+              "formality": 0,
+              "exposure": 5,
+              "style": [
+                "日常"
+              ]
+            }
+          }
+        },
+        {
+          "id": "dress_socks",
+          "name": "深色短襪",
+          "description": "搭皮鞋的深色棉質短襪。",
+          "price": 19,
+          "components": {
+            "wearable": {
+              "slot": "legwear",
+              "formality": 60,
+              "exposure": 0,
+              "style": [
+                "正式"
+              ]
+            }
+          }
+        },
+        {
+          "id": "leather_shoes",
+          "glyph": "👞",
+          "name": "黑色皮鞋",
+          "aliases": [
+            "皮鞋"
+          ],
+          "description": "黑色繫帶皮鞋，面試用。",
+          "price": 329,
+          "components": {
+            "wearable": {
+              "slot": "shoes",
+              "formality": 65,
+              "exposure": 0,
+              "style": [
+                "正式",
+                "通勤"
+              ]
+            }
+          }
+        },
+        {
+          "id": "suit_jacket",
+          "name": "西裝外套",
+          "description": "深灰色單排扣西裝外套。",
+          "price": 599,
+          "components": {
+            "wearable": {
+              "slot": "outerwear",
+              "formality": 75,
+              "exposure": -5,
+              "style": [
+                "正式",
+                "通勤"
+              ]
+            }
+          }
+        },
+        {
+          "id": "tie",
+          "glyph": "👔",
+          "name": "領帶",
+          "description": "深藍色素面領帶。",
+          "price": 129,
+          "components": {
+            "wearable": {
+              "slot": "accessory_neck",
+              "formality": 70,
+              "exposure": 0,
+              "style": [
+                "正式"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "wardrobe": {
+      "slots": [
+        {
+          "id": "underwear_top",
+          "name": "內衣",
+          "aliases": ["胸罩", "內衣褲"],
+          "layer": 0,
+          "coveredBy": ["top", "dress"],
+          "bare": 10
+        },
+        {
+          "id": "underwear_bottom",
+          "name": "內褲",
+          "aliases": ["底褲"],
+          "layer": 0,
+          "coveredBy": ["bottom", "dress"],
+          "bare": 10
+        },
+        {
+          "id": "top",
+          "name": "上衣",
+          "aliases": ["上身"],
+          "layer": 1,
+          "bare": 30,
+          "formality": 30
+        },
+        {
+          "id": "bottom",
+          "name": "下身",
+          "aliases": ["褲子", "裙子", "下半身"],
+          "layer": 1,
+          "bare": 30,
+          "formality": 30
+        },
+        {
+          "id": "dress",
+          "name": "洋裝",
+          "aliases": ["連身裙", "連衣裙"],
+          "layer": 1,
+          "occupies": ["top", "bottom"],
+          "formality": 40
+        },
+        {
+          "id": "outerwear",
+          "name": "外套",
+          "aliases": ["外衣", "大衣"],
+          "layer": 2,
+          "formality": 40
+        },
+        {
+          "id": "legwear",
+          "name": "襪子",
+          "aliases": ["絲襪", "襪"],
+          "layer": 1
+        },
+        {
+          "id": "shoes",
+          "name": "鞋",
+          "aliases": ["鞋子", "靴子"],
+          "layer": 1,
+          "bare": 5,
+          "formality": 30
+        },
+        { "id": "accessory_head", "name": "頭飾", "layer": 1, "many": true },
+        {
+          "id": "accessory_neck",
+          "name": "頸飾",
+          "aliases": ["項鍊", "項圈", "頸環", "頸鍊"],
+          "layer": 1,
+          "many": true
+        },
+        {
+          "id": "accessory_ear",
+          "name": "耳飾",
+          "aliases": ["耳環", "耳釘", "耳骨"],
+          "layer": 1,
+          "many": true
+        },
+        {
+          "id": "accessory_hand",
+          "name": "手飾",
+          "aliases": ["手環", "手鍊", "戒指"],
+          "layer": 1,
+          "many": true
+        },
+        {
+          "id": "accessory_waist",
+          "name": "腰飾",
+          "aliases": ["腰帶", "腰鏈"],
+          "layer": 1,
+          "many": true
+        },
+        {
+          "id": "accessory_ankle",
+          "name": "腳飾",
+          "aliases": ["腳鍊", "腳環", "腿環"],
+          "layer": 1,
+          "many": true
+        },
+        {
+          "id": "piercing_face",
+          "name": "臉部穿環",
+          "aliases": ["鼻環", "鼻釘", "唇環", "唇釘", "舌環", "舌釘", "眉環", "眉釘"],
+          "layer": 1,
+          "many": true
+        },
+        {
+          "id": "piercing_nipple",
+          "name": "乳環",
+          "aliases": ["乳釘", "乳頭環"],
+          "layer": 0,
+          "coveredBy": ["underwear_top", "top", "dress"],
+          "many": true
+        },
+        {
+          "id": "piercing_navel",
+          "name": "臍環",
+          "aliases": ["臍釘", "肚臍環"],
+          "layer": 0,
+          "coveredBy": ["top", "dress"],
+          "many": true,
+          "shownBy": ["短版", "短上衣", "露腰", "露臍", "中空", "比基尼", "肚兜"]
+        },
+        {
+          "id": "piercing_intimate",
+          "name": "私處飾品", "aliases": ["私處穿環", "陰環", "私處環", "貞操籠", "貞操帶"],
+          "layer": 0,
+          "coveredBy": ["underwear_bottom", "bottom", "dress"],
+          "many": true
+        },
+        {
+          "id": "inner",
+          "name": "體內",
+          "aliases": ["後庭", "陰道"],
+          "layer": 0,
+          "coveredBy": ["underwear_bottom", "bottom", "dress"],
+          "many": true
+        },
+        {
+          "id": "mouth",
+          "name": "口部",
+          "aliases": ["嘴", "口塞", "口球"],
+          "layer": 1
+        },
+        {
+          "id": "bag",
+          "name": "包",
+          "aliases": ["包包", "背包"],
+          "layer": 3,
+          "holdsItems": true
+        }
+      ],
+      "minutes": { "single": 2, "outfit": 10, "tidy": 5, "wash": 60 },
+      "laundry": ["old_compound", "fsic_b1"],
+      "dressCodes": [
+        {
+          "id": "office_formal",
+          "text": "商務正裝，不能穿運動服",
+          "check": { "formalityMin": 60, "exposureMax": 30 },
+          "locations": ["riverside_office"]
+        },
+        {
+          "id": "hotel_lobby",
+          "text": "衣衫不整會引來保全的目光",
+          "locations": ["fsic_1f"]
+        },
+        {
+          "id": "nightclub",
+          "text": "不收穿拖鞋短褲的人",
+          "locations": ["fsic_mixed"]
+        }
+      ]
+    },
+    "core.space": {
+      "featureTags": {
+        "shop": ["商店"],
+        "residence": ["住處"]
+      }
+    },
+    "courses": {
+      "terms": { "weeks": 8, "break": 1 },
+      "schools": {
+        "huhai": { "name": "滬海城市大學", "place": "university", "note": "校風務實，社團熱鬧，老師大多不管你課外在忙什麼。" }
+      },
+      "catalog": [
+        {"id": "el_brand", "name": "品牌企劃實務", "place": "university", "time": "週一、週三 10:00-12:00", "note": "廣告系的重頭課，分組做提案；老師要求上台，班上多是想進公司的人。", "elective": true},
+        {"id": "el_photo", "name": "攝影史", "place": "university", "time": "週二 19:00-21:00", "note": "看老照片、聊拍的人；老師講話慢，班上常有背著相機的人。", "elective": true},
+        {"id": "el_edit", "name": "短影音剪輯", "place": "university", "time": "週四 19:00-21:00", "note": "從腳本剪到上字幕，要交成片；同學裡有自己在經營帳號的。", "elective": true},
+        {"id": "el_consumer", "name": "消費心理學", "place": "university", "time": "週二 10:00-12:00", "note": "講人為什麼掏錢，大班課，後排多半在滑手機。", "elective": true},
+        {"id": "el_acting", "name": "表演入門", "place": "university", "time": "週三 14:00-16:00", "note": "發聲、走位、即興對戲；老師愛點人上場，班上一半是來練膽的。", "elective": true},
+        {"id": "el_fitness", "name": "體態與肌力訓練", "place": "university", "time": "週一、週四 16:00-17:30", "note": "深蹲、核心、拉伸，很累；教練嗓門大，練完一起去食堂。", "elective": true},
+        {"id": "el_law", "name": "生活中的法律", "place": "university", "time": "週三 19:00-20:30", "note": "租約、打工、借貸的案例；老師兼做律師，下課常被圍著問問題。", "elective": true},
+        {"id": "el_drink", "name": "飲品與品味", "place": "university", "time": "週五 14:00-16:00", "note": "認茶、咖啡和無酒精調飲，輕鬆好過；班上什麼科系的都有。", "elective": true},
+        {"id": "night_class", "name": "夜間進修班", "place": "university", "time": "週二、週四 19:00-21:00", "note": "給校外人士開的職場技能班，簡報、文書與表達；同學多是下班趕來的上班族。", "weeks": 6, "fee": 3600}
+      ],
+      "places": ["university", "fsic_b3_inner"],
+      "interruptions": [
+        { "id": "called_on", "chance": 0.04, "text": "老師點到主角回答", "hook": "老師忽然點到主角回答問題，全班都轉頭看過來。" },
+        { "id": "classmate", "chance": 0.04, "text": "旁邊的同學搭話", "hook": "旁邊的同學湊過來，壓低聲音跟主角搭話。" }
+      ]
+    },
+    "treatment": {
+      "clinics": {
+        "fsic_b3": {
+          "prices": [3000, 30000]
+        },
+        "fsic_b3_inner": {
+          "prices": [20000, 300000],
+          "note": "這裡的多半要定期回來保養"
+        },
+        "hospital": {
+          "prices": [3000, 30000]
+        }
+      }
+    },
+    "access": {
+      "levels": [
+        {
+          "id": "hotel_guest",
+          "name": "酒店",
+          "order": 1,
+          "denied": "電梯不會停在酒店樓層：要有酒店房卡"
+        },
+        {
+          "id": "resident",
+          "name": "居住層",
+          "order": 2,
+          "denied": "電梯不會停在居住層：要住戶門禁卡，或由住戶帶上去"
+        },
+        {
+          "id": "high_zone",
+          "name": "高區",
+          "order": 3,
+          "denied": "電梯不會停在 41 樓以上：要高區住戶卡"
+        },
+        {
+          "id": "b3_member",
+          "name": "B3 會員",
+          "order": 4,
+          "denied": "裡面只接待會員：要會員卡，或由會員帶進去"
+        }
+      ],
+      "places": {
+        "fsic_hotel": "hotel_guest",
+        "fsic_res": "resident",
+        "fsic_top": "high_zone",
+        "fsic_b3_inner": "b3_member"
+      },
+      "holders": {},
+      "escort": { "minAffinity": 0 }
+    },
+    "hours": {
+      "places": {
+        "fsic_b1_market": {
+          "open": ["morning", "day", "evening"]
+        },
+        "fsic_b1_cvs": {
+          "ambiance": {
+            "late_night": "日光燈亮得有點冷，店員在櫃台後打盹，只有熱食櫃的嗡嗡聲與零星的夜班客人。",
+            "night": "加班的人與下夜班的人排著隊結帳，微波爐叮叮響個不停。"
+          }
+        },
+        "fsic_b1_drugstore": {
+          "open": ["day", "evening"]
+        },
+        "fsic_b3": {
+          "open": ["morning", "day", "evening"],
+          "ambiance": {
+            "morning": "前台剛開燈，消毒水和香氛混在一起，第一批預約的客人低頭滑手機等叫號。",
+            "day": "沙發上坐著敷麻藥等皮膚管理的客人，導醫端著溫水走來走去，一切看起來就是一間體面的診所。",
+            "evening": "下班後的預約排得很滿，諮詢室的門開開關關，偶爾有人不在前台停，逕自往走廊盡頭走。"
+          }
+        },
+        "fsic_1f_boutique": {
+          "open": ["day", "evening"]
+        },
+        "fsic_15f_startup": {
+          "open": ["day"]
+        },
+        "fsic_15f_trade": {
+          "open": ["day"]
+        },
+        "fsic_15f_ktv": {
+          "open": ["evening", "night"]
+        },
+        "fsic_15f_club": {
+          "open": ["evening", "night"]
+        },
+        "fsic_15f_studio": {
+          "open": ["evening", "night"]
+        },
+        "fsic_15f_studio_b": {
+          "open": ["evening", "night"]
+        },
+        "fsic_15f": {
+          "ambiance": {
+            "late_night": "走廊的燈調到最暗，各扇門後都安靜下來，只剩空調與遠處電梯的低鳴。",
+            "morning": "清潔工推著推車清走昨夜的空酒瓶，辦公室的燈一盞盞亮起來。",
+            "day": "冷清的辦公走廊，偶爾有人端著咖啡走過，娛樂場所的門都緊閉著。",
+            "evening": "下班的人潮退去，霓虹與低音開始從門縫滲出，走廊漸漸熱鬧。",
+            "night": "整層樓醒了：包房的歌聲、會所的笑語與直播間的補光燈混在一起。"
+          }
+        },
+        "fsic_1f": {
+          "ambiance": {
+            "late_night": "大堂只剩前台與值夜的保安，大理石地面映著冷光，酒吧已經打烊。",
+            "morning": "上班的白領與剛下夜班的人在大堂交錯，咖啡香與外賣的熱氣混在一起。",
+            "day": "冷峻的商務地標，西裝與行李箱來來去去，大家彼此視而不見。",
+            "evening": "燈光轉暖，酒吧與酒廊開始營業，穿著體面的客人陸續走進大堂。",
+            "night": "大堂酒吧人聲鼎沸，是全樓最體面的獵場，每個人都在打量彼此。"
+          }
+        },
+        "fsic_res": {
+          "ambiance": {
+            "late_night": "居住層的走廊靜悄悄，只有外賣櫃的燈亮著，偶爾傳來晚歸者的腳步聲。",
+            "morning": "下夜班的住戶疲憊地回家，早起的人拎著早餐等電梯。",
+            "day": "多數住戶在補眠，走廊安靜，只有保潔與快遞員輕聲來去。",
+            "evening": "住戶陸續起床梳妝，電梯裡飄著香水味，準備下樓上班。",
+            "night": "樓上的燈大半亮著，人都下樓去了，留在走廊的多是剛回來的晚班者。"
+          }
+        },
+        "fsic_23f": {
+          "ambiance": {
+            "late_night": "23F 走廊的感應燈一盞盞熄滅，隔音薄的門後隱約傳來打呼與電視聲。",
+            "morning": "不少門剛關上，下夜班的鄰居拖著腳步進門，電梯口堆著待取的外賣。",
+            "day": "整條走廊安安靜靜，窗簾多半拉著，只有保潔推車的輪子聲。",
+            "evening": "鄰居們開始出門，高跟鞋聲、香水味與關門聲在走廊裡此起彼落。",
+            "night": "走廊空蕩蕩，大半住戶下樓上班了，剩下的門縫裡漏出一點電視的光。"
+          }
+        }
+      }
+    },
+    "encounters": {
+      "tables": [
+        {
+          "id": "elevator",
+          "on": {
+            "via": ["電梯"]
+          },
+          "chance": 0.35,
+          "entries": [
+            {
+              "id": "rider_morning",
+              "parts": ["morning", "day", "evening"],
+              "text": "外賣騎手抱著保溫箱擠進電梯，低頭核對訂單，一邊小聲嘀咕樓層號碼。"
+            },
+            {
+              "id": "dog_walker",
+              "parts": ["morning", "evening"],
+              "text": "一位住戶牽著小型犬上來，狗對主角的鞋子嗅了半天，主人連聲說不好意思。"
+            },
+            {
+              "id": "drunk_night",
+              "parts": ["night", "late_night"],
+              "text": "一個喝得搖搖晃晃的人靠在電梯壁上，嘴裡哼著走調的歌，按了三次同一個樓層。"
+            },
+            {
+              "id": "cleaner_late",
+              "parts": ["late_night", "morning"],
+              "text": "保潔阿姨推著清潔車進來，貼著角落站好，抬眼看了主角一下又低下頭。"
+            },
+            {
+              "id": "streamer_light",
+              "parts": ["evening", "night"],
+              "text": "一個拎著補光燈與三腳架的年輕主播擠進來，燈架差點戳到主角的肩膀，她連連道歉。"
+            },
+            {
+              "id": "suit_phone",
+              "parts": ["morning", "day"],
+              "text": "一位西裝男人對著手機低聲談事，電梯一開就大步走出去，連頭都沒抬。"
+            },
+            {
+              "id": "couple_whisper",
+              "parts": ["evening", "night"],
+              "text": "一對看似剛從樓下酒吧出來的男女貼得很近，電梯門一開，兩人立刻拉開一步距離。"
+            },
+            {
+              "id": "luggage_tourist",
+              "parts": ["morning", "day"],
+              "text": "拖著行李箱的旅客在電梯裡對著樓層按鍵發愣，不確定該按哪一個。"
+            },
+            {
+              "id": "rider_wrong_floor",
+              "weight": 0.4,
+              "text": "外賣騎手按錯了樓層，對主角點頭致歉，看起來是這棟樓的熟面孔。"
+            },
+            {
+              "id": "card_glitch",
+              "weight": 0.5,
+              "text": "電梯的刷卡區閃了一下紅燈，旁邊的人嘆了口氣，換了張卡又刷一次才亮。"
+            }
+          ]
+        },
+        {
+          "id": "subway",
+          "on": {
+            "via": ["地鐵"]
+          },
+          "chance": 0.15,
+          "entries": [
+            {
+              "id": "rush_hour",
+              "parts": ["morning"],
+              "text": "早高峰的車廂擠得人貼人，主角被人潮推著挪了兩步才站穩。"
+            },
+            {
+              "id": "last_train",
+              "parts": ["night", "late_night"],
+              "text": "末班車上乘客稀稀落落，有人靠著車門打盹，有人盯著手機螢幕發呆。"
+            },
+            {
+              "id": "busker",
+              "parts": ["day", "evening"],
+              "text": "車廂連接處有個人抱著吉他輕輕彈唱，沒什麼人理會，只有一位等車的年輕上班族跟著打拍子。"
+            },
+            { "id": "seat_offer", "text": "有人起身把座位讓給了主角旁邊拎著大包小包的人，車廂裡一陣小小的挪動。" }
+          ]
+        }
+      ]
+    },
+    "occupation": {
+      "occupations": [
+        {
+          "id": "studio_assistant",
+          "name": "工作室助理",
+          "aliases": [
+            "助理",
+            "直播助理"
+          ],
+          "category": "service",
+          "pay": {
+            "hourly": [
+              26,
+              34
+            ],
+            "when": "month"
+          },
+          "shift": {
+            "hours": 6,
+            "stamina": 25
+          },
+          "description": "直播工作室的幕後雜工：整理排班表與分帳表、架設燈光與道具、訂餐、場控時幫忙看彈幕與回私訊。時間長、薪水低但穩定，在後台能看到合約與分帳的真實樣子，認識所有人。"
+        },
+        {
+          "id": "streamer",
+          "name": "主播",
+          "aliases": [
+            "直播主播"
+          ],
+          "category": "gig",
+          "pay": {
+            "revenue": [
+              10,
+              500
+            ],
+            "commission": [
+              0.2,
+              0.35
+            ]
+          },
+          "shift": {
+            "hours": 6,
+            "stamina": 37
+          },
+          "description": "在鏡頭前開播：聊天、才藝、陪伴與互動，收入來自觀眾的打賞與禮物。每小時的流水波動很大，簽約主播要被工作室與平台分成；沒有合約時主角拿到的比例取決於自己的談判。"
+        },
+        {
+          "id": "office_clerk",
+          "name": "行政專員",
+          "aliases": [
+            "行政",
+            "文員"
+          ],
+          "category": "formal",
+          "pay": {
+            "hourly": [
+              19,
+              34
+            ],
+            "when": "month"
+          },
+          "description": "公司的行政雜務：收發文件、排會議、訂辦公用品、整理報銷單與樣品清單。朝九晚五，按月發薪，規矩多、起伏少。"
+        },
+        {
+          "id": "club_reception",
+          "name": "前台接待",
+          "aliases": [
+            "前台"
+          ],
+          "category": "service",
+          "pay": {
+            "hourly": [
+              28,
+              36
+            ],
+            "when": "month"
+          },
+          "description": "在門口接待來客：登記訂位、引路、收寄外套與包、轉告經理。要站得住、記得住臉，也要懂得什麼不該問。"
+        },
+        {"id": "ktv_server", "name": "包廂服務員", "aliases": ["KTV 服務員"], "category": "service", "pay": {"hourly": [20, 26], "tips": [2, 8]}, "description": "量販式 KTV 的包廂雜工：帶客人進房、點單送酒水、收拾桌面與話筒。晚上忙、走廊長，音樂聲整班不停。"},
+        {"id": "ktv_companion", "name": "陪唱", "category": "gray", "pay": {"tips": [50, 150]}, "description": "坐在包房裡陪客人唱歌說話、把場子帶熱，收入看客人給多少小費，下班當場結。燈光暗、酒氣重，什麼客人都遇得到。"},
+        {"id": "club_companion", "name": "陪侍", "category": "gray", "pay": {"tips": [80, 260]}, "description": "在會所包間裡陪酒局與牌桌上的客人，收入看小費，下班當場結。客人多半是熟人帶來的，出手闊，脾氣也大。"}
+      ],
+      "categories": {
+        "formal": {
+          "hours": 8,
+          "stamina": 25
+        },
+        "service": {
+          "hours": 8,
+          "stamina": 30,
+          "bonus": "service"
+        },
+        "gig": {
+          "hours": 4,
+          "stamina": 25
+        },
+        "gray": {
+          "hours": 6,
+          "stamina": 35,
+          "bonus": "service"
+        },
+        "underground": {
+          "hours": 4,
+          "stamina": 40
+        }
+      }
+    },
+    "contract": {
+      "templates": [
+        {
+          "id": "assistant_basic",
+          "kind": "employment",
+          "title": "助理勞務協議",
+          "readMinutes": 10,
+          "days": 3,
+          "clauses": [
+            {
+              "number": "1.1",
+              "text": "甲方（工作室）聘用乙方擔任直播助理，工作內容為排班協助、場務、道具、訂餐與運營交辦的雜務。"
+            },
+            {
+              "number": "2.1",
+              "text": "工資按實際上班的小時計算，每月 28 日發放、結算到前一天，離職當天結清；班表由運營在前一週排定，臨時調動需提前一天告知。"
+            },
+            {
+              "number": "3.1",
+              "text": "乙方可隨時離職，只需提前三天告知，無須賠償。"
+            },
+            {
+              "number": "4.1",
+              "text": "乙方在工作中接觸到的帳號、分帳與主播資料屬於工作室的內部資料，請勿對外傳播。"
+            }
+          ]
+        },
+        {
+          "id": "streamer_standard",
+          "kind": "employment",
+          "title": "主播經紀合作協議",
+          "readMinutes": 30,
+          "days": 3,
+          "clauses": [
+            {
+              "number": "3.1",
+              "type": "revenue_share",
+              "text": "直播收入先扣除平台抽成 50%，餘下由工作室與主播分配：工作室 {studio%}、主播 {share%}，皆以總流水計。",
+              "params": {
+                "share": [
+                  0.3,
+                  0.1
+                ],
+                "studio": [
+                  0.2,
+                  0.4
+                ]
+              },
+              "hidden": false
+            },
+            {
+              "number": "4.2",
+              "type": "min_hours",
+              "text": "主播每月有效直播時數不少於 {hours} 小時；單日開播滿兩小時才算一個有效天，不足的時段不計入。",
+              "params": {
+                "hours": 120
+              },
+              "hidden": false
+            },
+            {
+              "number": "4.3",
+              "type": "guarantee",
+              "text": "保底薪資 ¥{amount}：每月達成第 4.2 條時數、且未違反直播間守則時，主播當月收入不足的部分由工作室補足。是否違反守則，以運營的判斷為準。",
+              "params": {
+                "amount": 4000
+              },
+              "hidden": false
+            },
+            {
+              "number": "5.1",
+              "type": "account_ownership",
+              "text": "直播所用的社群與平台帳號，所有權歸工作室；主播離開時，帳號、粉絲與歷史內容均不帶走。",
+              "hidden": false
+            },
+            {
+              "number": "6.3",
+              "type": "image_rights",
+              "text": "主播在合約期內及期滿後三年內，於工作室場地與設備產生的影像、聲音與衍生素材，其使用、剪輯與轉授權的權利歸工作室所有，無須另行徵得主播同意。",
+              "hidden": true,
+              "trigger": {
+                "afterDays": [
+                  30,
+                  45
+                ],
+                "text": "運營傳來一支連結：你直播的片段被剪進了別人的廣告裡，片尾還掛著工作室的名字。",
+                "stress": 8
+              }
+            },
+            {
+              "number": "7.1",
+              "type": "debt_offset",
+              "text": "工作室為主播預先墊付的設備、培訓與流量扶持費用，合計約 ¥{total}，自每月收入中按 ¥{monthly} 扣還，直到還清為止。",
+              "params": {
+                "total": [
+                  3000,
+                  8000
+                ],
+                "monthly": 500
+              },
+              "hidden": false
+            },
+            {
+              "number": "9.2",
+              "type": "penalty",
+              "text": "主播單方提前解約，須賠償違約金 ¥{amount}（以前期投入的三倍計）。",
+              "params": {
+                "amount": [
+                  9000,
+                  24000
+                ]
+              },
+              "hidden": 60
+            }
+          ]
+        },
+        {
+          "id": "streamer_small",
+          "kind": "employment",
+          "title": "主播合作協議（小工作室版）",
+          "readMinutes": 20,
+          "days": 3,
+          "clauses": [
+            {
+              "number": "3.1",
+              "type": "revenue_share",
+              "text": "直播收入先扣除平台抽成 50%，餘下由工作室與主播分配：工作室 {studio%}、主播 {share%}，皆以總流水計。",
+              "params": {
+                "share": [
+                  0.35,
+                  0.2
+                ],
+                "studio": [
+                  0.15,
+                  0.3
+                ]
+              },
+              "hidden": false
+            },
+            {
+              "number": "4.2",
+              "type": "min_hours",
+              "text": "主播每月有效直播時數不少於 {hours} 小時；單日開播滿兩小時才算一個有效天，不足的時段不計入。",
+              "params": {
+                "hours": 120
+              },
+              "hidden": false
+            },
+            {
+              "number": "4.3",
+              "type": "guarantee",
+              "text": "保底薪資 ¥{amount}：每月達成第 4.2 條時數、且未違反直播間守則時，主播當月收入不足的部分由工作室補足。是否違反守則，以老闆的判斷為準。",
+              "params": {
+                "amount": 2000
+              },
+              "hidden": false
+            },
+            {
+              "number": "5.1",
+              "type": "account_ownership",
+              "text": "直播所用的社群與平台帳號，所有權歸工作室；主播離開時，帳號、粉絲與歷史內容均不帶走。",
+              "hidden": false
+            },
+            {
+              "number": "6.3",
+              "type": "image_rights",
+              "text": "主播在合約期內及期滿後三年內，於工作室場地與設備產生的影像、聲音與衍生素材，其使用、剪輯與轉授權的權利歸工作室所有，無須另行徵得主播同意。",
+              "hidden": true,
+              "trigger": {
+                "afterDays": [
+                  30,
+                  45
+                ],
+                "text": "老闆傳來一支連結：你直播的片段被剪進了別人的廣告裡，片尾還掛著工作室的名字。她說「大家一起賺，別計較」。",
+                "stress": 8
+              }
+            },
+            {
+              "number": "7.1",
+              "type": "debt_offset",
+              "text": "工作室為主播預先墊付的設備、培訓與流量扶持費用，合計約 ¥{total}，自每月收入中按 ¥{monthly} 扣還，直到還清為止。",
+              "params": {
+                "total": [
+                  6000,
+                  12000
+                ],
+                "monthly": 800
+              },
+              "hidden": false
+            },
+            {
+              "number": "9.2",
+              "type": "penalty",
+              "text": "主播單方提前解約，須賠償違約金 ¥{amount}（以前期投入的三倍計）。",
+              "params": {
+                "amount": [
+                  18000,
+                  36000
+                ]
+              },
+              "hidden": 50
+            }
+          ]
+        },
+        {
+          "id": "lease_2307",
+          "kind": "lease",
+          "title": "2307 小開間租約",
+          "readMinutes": 10,
+          "days": 3,
+          "clauses": [
+            {
+              "number": "1.1",
+              "type": "rent",
+              "text": "月租 ¥{amount}，按月扣款；簽約時先付 {prepay} 個月的租金。",
+              "params": {
+                "amount": 4500,
+                "prepay": 3
+              },
+              "hidden": false
+            },
+            {
+              "number": "1.2",
+              "type": "deposit",
+              "text": "押金 ¥{amount}，由出租方保管；出租方終止租約時全額退還，承租人自行提前退租則不退。",
+              "params": {
+                "amount": 4500
+              },
+              "hidden": false
+            },
+            {
+              "number": "2.1",
+              "text": "水電、網路與物業費另計，依物業帳單繳付；室內禁止養寵物與明火。"
+            },
+            {
+              "number": "3.1",
+              "text": "租約附門禁卡一張，用於居住層電梯；遺失請向物業補辦，退租時須交還。"
+            }
+          ]
+        },
+        {
+          "id": "lease_old_compound",
+          "kind": "lease",
+          "title": "老小區合租房租約",
+          "readMinutes": 5,
+          "days": 3,
+          "clauses": [
+            {
+              "number": "1.1",
+              "type": "rent",
+              "text": "每月房租 ¥{amount}，按月轉給二房東。",
+              "params": {
+                "amount": 2500
+              },
+              "hidden": false
+            },
+            {
+              "number": "2.1",
+              "text": "廚房、浴室與熱水器由三戶輪流使用，晚上十一點後請保持安靜。"
+            },
+            {
+              "number": "3.1",
+              "text": "水電與網路按戶均攤，每月 15 日自動扣款。"
+            }
+          ]
+        },
+        {
+          "id": "b3_membership",
+          "kind": "membership",
+          "title": "塞壬生命美學中心會籍合約",
+          "grants": ["card_b3"],
+          "clauses": [
+            {
+              "number": "1.1",
+              "type": "fee",
+              "text": "會員費 ¥{amount}，簽約時付清。",
+              "params": {
+                "amount": 50000
+              },
+              "hidden": false
+            },
+            {
+              "number": "2.1",
+              "text": "入會須由一名在冊會員擔保。"
+            }
+          ]
+        },
+        {
+          "id": "lease_dorm",
+          "kind": "lease",
+          "title": "滬海城市大學住宿約",
+          "readMinutes": 5,
+          "days": 3,
+          "clauses": [
+            {
+              "number": "1.1",
+              "type": "rent",
+              "text": "住宿費每月 ¥{amount}，按月繳清。",
+              "params": {
+                "amount": 200
+              },
+              "hidden": false
+            },
+            {
+              "number": "2.1",
+              "text": "宿舍限在校學生入住，離校即須退宿。"
+            },
+            {
+              "number": "3.1",
+              "text": "晚上十一點關大門，晚歸須叫醒宿管開門；寢室內禁止使用大功率電器與明火。"
+            }
+          ]
+        },
+        {
+          "id": "office_standard",
+          "kind": "employment",
+          "title": "一般勞動合約",
+          "readMinutes": 10,
+          "days": 3,
+          "clauses": [
+            {
+              "number": "1.1",
+              "text": "甲方（公司）聘用乙方擔任行政專員，工作內容為文件收發、會議安排、用品採買與其他行政事務。"
+            },
+            {
+              "number": "2.1",
+              "text": "工作日每天八小時；工資按實際出勤的小時計算，每月 28 日發放、結算到前一天，離職當天結清。"
+            },
+            {
+              "number": "3.1",
+              "text": "任一方解除合約須提前三十天通知；乙方提出離職無須賠償。"
+            },
+            {
+              "number": "4.1",
+              "text": "乙方在工作中接觸到的客戶與報價資料屬於公司內部資料，請勿對外傳播。"
+            }
+          ]
+        },
+        {
+          "id": "lease_midtown",
+          "kind": "lease",
+          "title": "一室戶租約",
+          "readMinutes": 10,
+          "days": 3,
+          "clauses": [
+            {
+              "number": "1.1",
+              "type": "rent",
+              "text": "月租 ¥{amount}，按月扣款；簽約時先付 {prepay} 個月的租金。",
+              "params": {
+                "amount": 5000,
+                "prepay": 1
+              },
+              "hidden": false
+            },
+            {
+              "number": "1.2",
+              "type": "deposit",
+              "text": "押金 ¥{amount}，由出租方保管；出租方終止租約時全額退還，承租人自行提前退租則不退。",
+              "params": {
+                "amount": 5000
+              },
+              "hidden": false
+            },
+            {
+              "number": "2.1",
+              "text": "水電、網路與物業費另計，依帳單繳付。"
+            }
+          ]
+        },
+        {"id": "lease_2209", "kind": "lease", "title": "2209 小開間租約", "readMinutes": 10, "days": 3, "clauses": [{"number": "1.1", "type": "rent", "text": "月租 ¥{amount}，按月扣款；簽約時先付 {prepay} 個月的租金。", "params": {"amount": 3500, "prepay": 1}, "hidden": false}, {"number": "1.2", "type": "deposit", "text": "押金 ¥{amount}，由出租方保管；出租方終止租約時全額退還，承租人自行提前退租則不退。", "params": {"amount": 3500}, "hidden": false}, {"number": "2.1", "text": "水電、網路與物業費另計，依物業帳單繳付；室內禁止養寵物與明火。"}, {"number": "3.1", "text": "租約附門禁卡一張，用於居住層電梯；遺失請向物業補辦，退租時須交還。"}]},
+        {"id": "lease_story", "kind": "lease", "title": "一般租約", "readMinutes": 5, "days": 7, "clauses": [{"number": "1.1", "type": "rent", "text": "月租 ¥{amount}，按月扣款；簽約時先付 {prepay} 個月的租金。", "params": {"amount": 3500, "prepay": 1}, "hidden": false}, {"number": "1.2", "type": "deposit", "text": "押金 ¥{amount}，由出租方保管；出租方終止租約時全額退還，承租人自行提前退租則不退。", "params": {"amount": 3500}, "hidden": false}, {"number": "2.1", "text": "水電、網路另計，依帳單繳付。"}]}
+      ],
+      "desks": [
+        {
+          "place": "fsic_b3_inner",
+          "template": "b3_membership",
+          "label": "要一份會籍合約",
+          "party": "塞壬生命美學中心"
+        }
+      ]
+    },
+    "organization": {
+      "archetypes": {
+        "true_family": {
+          "name": "姐妹小作坊",
+          "culture": {
+            "exploitation": 20,
+            "transparency": 75,
+            "protection": 70,
+            "cohesion": 85
+          },
+          "vibe": "熱絡、隨性、沒什麼制度；老闆是退役主播，會幫你煮宵夜，也會因為交不出房租跟你一起發愁"
+        },
+        "sugarcoated_family": {
+          "name": "糖衣大家庭",
+          "culture": {
+            "exploitation": 80,
+            "transparency": 20,
+            "protection": 40,
+            "cohesion": 70
+          },
+          "vibe": "非常熱絡、有野心；每週團建、生日有蛋糕、群聊永遠熱鬧；合約附件三沒人細看過"
+        },
+        "cold_fair": {
+          "name": "規範公司",
+          "culture": {
+            "exploitation": 35,
+            "transparency": 85,
+            "protection": 55,
+            "cohesion": 40
+          },
+          "vibe": "冷淡、制度嚴密；員工手冊 47 頁，一條不多一條不少，連離職流程都有 SOP"
+        },
+        "content_factory": {
+          "name": "素材工廠",
+          "culture": {
+            "exploitation": 90,
+            "transparency": 40,
+            "protection": 10,
+            "cohesion": 15
+          },
+          "vibe": "冷漠、流程化、只看數據；工位編號比名字好用，排行榜每小時刷新一次"
+        },
+        "chaotic_hustle": {
+          "name": "草台班子",
+          "culture": {
+            "exploitation": 50,
+            "transparency": 50,
+            "protection": 30,
+            "cohesion": 50
+          },
+          "vibe": "親切但混亂，想紅想瘋了；今天說要轉型帶貨，明天說要做 ASMR，後天老闆失聯了"
+        }
+      },
+      "staff": {
+        "studio": {
+          "functions": [
+            { "id": "leadership", "name": "管理", "title": "負責人" },
+            { "id": "talent_ops", "name": "藝人運營", "title": "運營" },
+            { "id": "live_control", "name": "場控" },
+            { "id": "patron_relations", "name": "客戶維護" },
+            { "id": "training", "name": "培訓" },
+            { "id": "production", "name": "製作" },
+            { "id": "recruiting", "name": "招募" },
+            { "id": "finance", "name": "財務" },
+            { "id": "support", "name": "後勤", "title": "助理" }
+          ],
+          "packs": [
+            { "upTo": 3, "groups": [["leadership", "talent_ops", "recruiting", "finance"], ["live_control", "production", "support"]] },
+            { "upTo": 10, "groups": [["leadership"], ["talent_ops", "patron_relations"], ["live_control"], ["production"], ["recruiting", "training"], ["finance"], ["support"]] }
+          ]
+        },
+        "company": {
+          "functions": [
+            { "id": "leadership", "name": "管理", "title": "負責人" },
+            { "id": "sales", "name": "接單與客戶", "title": "業務" },
+            { "id": "admin", "name": "文件與會議", "title": "行政" },
+            { "id": "storage", "name": "樣品與快遞", "title": "倉管" },
+            { "id": "finance", "name": "財務" }
+          ]
+        },
+        "ktv": {
+          "functions": [
+            { "id": "leadership", "name": "管理", "title": "店長" },
+            { "id": "floor_lead", "name": "排班分房", "title": "帶班" },
+            { "id": "front_desk", "name": "接待訂房", "title": "前台" },
+            { "id": "bar", "name": "酒水點心", "title": "吧檯" },
+            { "id": "security", "name": "門口與秩序", "title": "保全" },
+            { "id": "cleaning", "name": "收房清潔", "title": "保潔" }
+          ]
+        },
+        "club": {
+          "functions": [
+            { "id": "leadership", "name": "管理", "title": "經理" },
+            { "id": "floor_lead", "name": "排班與包間", "title": "帶班" },
+            { "id": "front_desk", "name": "接待登記", "title": "前台" },
+            { "id": "bar", "name": "酒水", "title": "吧檯" },
+            { "id": "security", "name": "門禁與秩序", "title": "保全" },
+            { "id": "cleaning", "name": "清潔", "title": "保潔" }
+          ]
+        }
+      },
+      "functionTitles": {
+        "sugarcoated_family": {
+          "leadership": "老闆娘",
+          "talent_ops": "運營小姐姐",
+          "live_control": "場控哥",
+          "patron_relations": "經紀總監",
+          "training": "培訓姐姐",
+          "production": "攝影化妝",
+          "recruiting": "招募專員",
+          "finance": "財務",
+          "support": "小助理"
+        }
+      },
+      "orgs": [
+        {
+          "id": "org_xingqiao",
+          "name": "星橋直播工作室",
+          "aliases": [
+            "星橋",
+            "星橋工作室"
+          ],
+          "type": "studio",
+          "location": "fsic_15f_studio",
+          "scale": 8,
+          "archetype": "sugarcoated_family",
+          "culture": {
+            "exploitation": 80,
+            "transparency": 20,
+            "protection": 40,
+            "cohesion": 70
+          },
+          "presentedVibe": "一進門就有人喊你「新來的妹妹」，茶水間有蛋糕，牆上貼著大家的合照與每週的團建行程；每個人都很忙，也都很樂意拉你一把。",
+          "description": "租下 15F 半層的直播工作室，約八人：幾間佈景小房、一個公用化妝區、一間堆滿設備的後場。老闆娘待人親熱，叫大家「姐妹」，群聊永遠在發紅包與打氣；運營小姐姐掌管排班與數據，主播多在晚上開播。助理做的是排班表、道具、訂餐與場控的雜活，上班時間長但穩定。",
+          "facade": "姐妹互助的直播工作室，幫新人孵化、包裝並提供設備與流量扶持。",
+          "trueBusiness": "靠分成與附件裡的條款把主播的收入、帳號與影像握在工作室手上；培訓與設備先墊後扣，業績榜與「機會」一步步把人往更大的尺度與飯局推。",
+          "positions": [
+            {
+              "id": "assistant",
+              "title": "助理",
+              "occupation": "studio_assistant",
+              "contract": "assistant_basic",
+              "backstage": true
+            },
+            {
+              "id": "streamer",
+              "title": "主播",
+              "occupation": "streamer",
+              "contract": "streamer_standard"
+            }
+          ],
+          "hire": "assistant",
+          "policies": [
+            "每週一晚上全員週會，業績榜貼在茶水間，前三名優先排黃金時段。",
+            "新人的設備與培訓費用由工作室先墊付，自分成中按月扣還。",
+            "直播間守則共二十三條，是否違反以運營的判斷為準。",
+            "工作群的訊息請於十分鐘內回覆，已讀不回視為不夠努力。"
+          ]
+        },
+        {
+          "id": "org_studio_b",
+          "name": "棉花糖直播間",
+          "aliases": [
+            "棉花糖",
+            "棉花糖工作室"
+          ],
+          "type": "studio",
+          "location": "fsic_15f_studio_b",
+          "scale": 3,
+          "archetype": "sugarcoated_family",
+          "culture": {
+            "exploitation": 72,
+            "transparency": 30,
+            "protection": 25,
+            "cohesion": 80
+          },
+          "presentedVibe": "小小的、暖暖的，老闆親手烤的餅乾擺在桌上；大家都說這裡就像另一個家，沒有那些大公司的規矩。",
+          "description": "走廊盡頭的小工作室，一個老闆兼運營、兩位主播，加上偶爾來幫忙的朋友。老闆一個人管排班、剪輯與財務，記得每個人的生日，也記得每筆賬。人少，所以助理什麼都要做：架燈、剪片段、回私訊、幫忙訂宵夜。",
+          "facade": "像家一樣的直播小站，老闆親自帶新人，不用熬大公司的資歷。",
+          "trueBusiness": "人手與資金都緊，靠情分與口頭承諾留人；主播的分成給得比大工作室高，那是用墊付款、違約金與影像權利換的：墊付更多、扣得更快，違約金更重，一樣握在老闆手裡，只是全靠交情，也更難開口談。",
+          "positions": [
+            {
+              "id": "assistant",
+              "title": "小助理",
+              "occupation": "studio_assistant",
+              "contract": "assistant_basic",
+              "backstage": true
+            },
+            {
+              "id": "streamer",
+              "title": "主播",
+              "occupation": "streamer",
+              "contract": "streamer_small"
+            }
+          ],
+          "hire": "assistant",
+          "policies": [
+            "每週五晚上聚餐，不來要提前說。",
+            "設備是老闆自己的，請愛惜；弄壞的自己想辦法。",
+            "有大客人點名時，請無論如何配合。"
+          ]
+        },
+        {
+          "id": "org_yunfan",
+          "name": "雲帆貿易公司",
+          "aliases": [
+            "雲帆",
+            "雲帆貿易"
+          ],
+          "type": "company",
+          "location": "fsic_15f_trade",
+          "scale": 6,
+          "archetype": "cold_fair",
+          "presentedVibe": "前台沒有人，訪客簿上寫著日期與事由；桌面收得乾淨，牆上貼著考勤規定和快遞收發登記表。",
+          "description": "15F 的小型貿易公司，兩間辦公室加一間樣品倉。幾個人各管一攤，下班時間到就鎖門。行政要收發文件、排會議、整理樣品清單與報銷單。",
+          "positions": [
+            {
+              "id": "clerk",
+              "title": "行政專員",
+              "occupation": "office_clerk",
+              "contract": "office_standard"
+            }
+          ],
+          "hire": "clerk",
+          "policies": [
+            "遲到超過十五分鐘要寫明原因。",
+            "樣品出入倉一律登記。"
+          ]
+        },
+        {
+          "id": "org_yunshang",
+          "name": "雲上會所",
+          "aliases": [
+            "雲上",
+            "會所"
+          ],
+          "type": "club",
+          "location": "fsic_15f_club", "heat": "high",
+          "scale": 10,
+          "presentedVibe": "門廳燈光很暗，前台上擺著鮮花和訂位本，有人客客氣氣問你找誰。",
+          "description": "需要熟人帶路的私人會所，晚上才熱鬧，包間裡是酒局與牌桌。前台只管接待與登記。",
+          "positions": [
+            {
+              "id": "reception",
+              "title": "前台接待",
+              "occupation": "club_reception",
+              "backstage": true
+            },
+            {"id": "companion", "title": "陪侍", "occupation": "club_companion"}
+          ],
+          "hire": "reception"
+        },
+        {"id": "org_neon", "name": "霓虹唱享 KTV", "aliases": ["霓虹唱享", "KTV"], "type": "ktv", "location": "fsic_15f_ktv", "heat": "medium", "scale": 8, "presentedVibe": "前台的螢幕輪著播熱門歌單，帶班拿著對講機招呼人，走廊裡一間間包房透出彩色的光。", "description": "15F 走廊盡頭的量販式 KTV，入夜才開。服務員管點單、送酒水與收房，陪唱在包房裡陪客人；帶班排班分房，忙的時候誰都得頂上。", "positions": [{"id": "server", "title": "包廂服務員", "occupation": "ktv_server", "backstage": true}, {"id": "companion", "title": "陪唱", "occupation": "ktv_companion"}], "hire": "server"}
+      ],
+      "events": [
+        {
+          "id": "substitute_stream",
+          "kind": "opportunity",
+          "orgs": [
+            "studio"
+          ],
+          "positions": [
+            "assistant"
+          ],
+          "chance": 0.01,
+          "text": "有位主播臨時請假，運營的目光停在正在收線的主角身上",
+          "hook": "運營看了一圈，目光停在正在收線的你身上：「今晚的檔期空出來了，要不要上去試一場？」",
+          "ask": "頂班上播",
+          "offer": {
+            "position": "streamer"
+          }
+        },
+        {
+          "id": "background_cameo",
+          "kind": "opportunity",
+          "orgs": [
+            "studio"
+          ],
+          "positions": [
+            "assistant"
+          ],
+          "chance": 0.006,
+          "text": "主角在直播背景裡入鏡，彈幕開始問她是誰",
+          "hook": "彈幕開始刷「後面那個小姐姐是誰」，運營拿著手機走過來，表情像是撿到了什麼。",
+          "ask": "意外走紅",
+          "offer": {
+            "position": "streamer"
+          },
+          "cooldownDays": 30
+        },
+        {
+          "id": "ranking_pressure",
+          "kind": "escalation",
+          "orgs": [
+            "studio"
+          ],
+          "positions": [
+            "streamer"
+          ],
+          "chance": 0.015,
+          "text": "這週的業績榜貼在茶水間，主角排在後段",
+          "hook": "業績榜貼在茶水間：前三名的尺度明顯更大，也拿到了最好的檔期，有人若無其事地提起「你要不要也試試」。",
+          "ask": "業績榜上的壓力",
+          "cooldownDays": 7
+        },
+        {
+          "id": "patron_dinner",
+          "kind": "escalation",
+          "orgs": [
+            "studio"
+          ],
+          "positions": [
+            "streamer"
+          ],
+          "chance": 0.02,
+          "text": "運營說榜一大哥很欣賞主角，下週有個飯局",
+          "hook": "「榜一大哥很欣賞你，下週有個飯局，姐姐們都去過。」運營把話說得很輕。",
+          "ask": "榜一大哥的飯局",
+          "cooldownDays": 10
+        },
+        {
+          "id": "workplace_incident",
+          "kind": "incident",
+          "chance": 0.008,
+          "text": "工作中發生了不愉快的事",
+          "hook": "工作場合裡有人越了界：可能是一句玩笑、一個動作，也可能是一件被默許的規矩。"
+        },
+        {"id": "ktv_fill_in", "kind": "opportunity", "orgs": ["org_neon"], "positions": ["server"], "chance": 0.008, "text": "包廂缺人，帶班的目光停在剛收完房的主角身上", "hook": "帶班握著對講機看了一圈，目光停在剛收完房的主角身上：「808 少一個人，你要不要進去頂一下？」", "ask": "包廂缺人", "offer": {"position": "companion"}},
+        {"id": "club_vip_request", "kind": "opportunity", "orgs": ["org_yunshang"], "positions": ["reception"], "chance": 0.008, "text": "一位貴賓點名要主角進包間", "hook": "經理合上訂位本走過來，聲音很輕：「裡面那位貴賓剛才點了你的名字，要不要進去坐坐？」", "ask": "貴賓點名", "offer": {"position": "companion"}},
+        {"id": "ktv_room_pressure", "kind": "escalation", "orgs": ["org_neon"], "positions": ["companion"], "chance": 0.015, "text": "帶班說熟客的包房想要主角放得更開一點", "hook": "帶班在走廊攔住主角：「那桌熟客說你太拘著了，放開一點，下回好房間都先排給你。」", "ask": "熟客包房的要求", "cooldownDays": 7},
+        {"id": "club_after_party", "kind": "escalation", "orgs": ["org_yunshang"], "positions": ["companion"], "chance": 0.015, "text": "經理說貴賓散場後還有一局，希望主角跟著去", "hook": "經理把聲音壓得很低：「裡面那位散場後還有一局，指名要你。去不去你自己想，不過他很少開口第二次。」", "ask": "散場後的那一局", "cooldownDays": 10}
+      ],
+      "decline": {
+        "light": {
+          "text": "運營笑笑說「沒關係，下次再說」，語氣和平常差不多"
+        },
+        "medium": {
+          "factor": 0.85,
+          "days": 7,
+          "stress": 5,
+          "text": "運營小姐姐的語氣冷了下來，之後的排班變差了"
+        },
+        "heavy": {
+          "factor": 0.7,
+          "days": 14,
+          "stress": 10,
+          "text": "流量扶持被撤，排班被調到冷門時段，群聊裡沒人再提到主角"
+        }
+      },
+      "raid": {"levels": {"low": {"label": "低", "chance": 0.0015, "weights": [70, 25, 5], "fine": [500, 1500]}, "medium": {"label": "中", "chance": 0.004, "weights": [50, 35, 15], "fine": [1000, 3000]}, "high": {"label": "高", "chance": 0.01, "weights": [30, 40, 30], "fine": [2000, 5000]}}, "text": "有人來查場子", "hooks": {"clear": "他們看了證件、問了幾句就走了，沒有找主角的麻煩。", "fine": "主角登記了名字，罰款 {amount}，當天就能走。", "held": "主角被帶走，要留置 {days} 天。這一輪寫到主角被帶進去、東西交出去為止；之後的日子由玩家推進，不要寫主角已經出來。"}, "stress": [5, 12, 25], "held": {"days": [10, 15], "tag": "拘留中", "description": "被留置中，還不能離開。", "blocks": ["move", "work_shift", "attend_class", "go_live", "send_message", "post_said", "start_intimate"], "experience": "被拘留過", "place": "police_station"}, "calmDays": 30}
+    },
+    "housing": {
+      "places": {
+        "fsic_2307": {
+          "lease": "lease_2307",
+          "quality": 1.1,
+          "card": "card_resident",
+          "containers": [
+            {
+              "name": "2307 的衣櫃",
+              "kind": "wardrobe"
+            },
+            {
+              "name": "2307 的收納",
+              "kind": "storage"
+            }
+          ]
+        },
+        "old_compound": {
+          "lease": "lease_old_compound",
+          "quality": 0.9
+        },
+        "university_dorm": {
+          "lease": "lease_dorm",
+          "landlord": "宿管",
+          "quality": 0.85
+        },
+        "midtown_flat": {
+          "lease": "lease_midtown",
+          "quality": 1.1,
+          "containers": [
+            {
+              "name": "一室戶的衣櫃",
+              "kind": "wardrobe"
+            },
+            {
+              "name": "一室戶的收納",
+              "kind": "storage"
+            }
+          ]
+        },
+        "fsic_2209": {"lease": "lease_2209", "landlord": "房東", "quality": 1.0, "card": "card_resident", "containers": [{"name": "2209 的衣櫃", "kind": "wardrobe"}, {"name": "2209 的收納", "kind": "storage"}]}
+      },
+      "story": {
+        "lease": "lease_story",
+        "containers": [{"name": "{place}的衣櫃", "kind": "wardrobe"}, {"name": "{place}的收納", "kind": "storage"}],
+        "cards": [{"in": "fsic_res", "card": "card_resident"}]
+      }
+    },
+    "shop": {
+      "shops": {
+        "shop_market": {
+          "name": "四季鮮集生鮮超市",
+          "location": "fsic_b1_market",
+          "goods": [
+            { "name": "時令蔬菜", "price": 12, "kind": "消耗品", "description": "當季的葉菜，一把。" },
+            { "name": "水果拼盤", "price": 35, "kind": "消耗品", "description": "切好的當季水果。" },
+            { "name": "雞蛋", "price": 18, "kind": "消耗品", "description": "一盒十顆。" },
+            { "name": "鮮牛奶", "price": 15, "kind": "消耗品", "description": "一盒冷藏鮮奶。" },
+            { "name": "白米", "price": 60, "kind": "消耗品", "description": "五公斤袋裝。" },
+            { "name": "掛麵", "price": 12, "kind": "消耗品", "description": "一把乾麵。" },
+            { "name": "醬油", "price": 14, "kind": "消耗品", "description": "一瓶調味用的醬油。" },
+            { "name": "冷凍水餃", "price": 28, "kind": "消耗品", "description": "一袋冷凍水餃。" },
+            { "name": "新鮮豬肉", "price": 32, "kind": "消耗品", "description": "一份分切好的肉。" },
+            { "name": "吐司", "price": 10, "kind": "消耗品", "description": "一袋切片吐司。" }
+          ]
+        },
+        "shop_cvs": {
+          "name": "整點便利店",
+          "location": "fsic_b1_cvs",
+          "goods": [
+            { "name": "便利店飯糰", "price": 8, "kind": "消耗品", "description": "微波過的飯糰，包裝紙上標著口味。" },
+            { "name": "咖啡", "price": 18, "kind": "消耗品", "description": "現磨的熱咖啡，紙杯裝。" },
+            { "name": "能量飲料", "price": 12, "kind": "消耗品", "description": "罐裝，提神用。" },
+            { "name": "雨傘", "price": 39, "kind": "其他", "description": "折疊的便利店雨傘。" },
+            { "name": "泡麵", "price": 7, "kind": "消耗品", "description": "一桶熱水沖泡的麵。" },
+            { "name": "礦泉水", "price": 3, "kind": "消耗品", "description": "一瓶瓶裝水。" },
+            { "name": "洋芋片", "price": 9, "kind": "消耗品", "description": "一包零食。" },
+            { "name": "濕紙巾", "price": 6, "kind": "消耗品", "description": "一小包。" },
+            { "name": "口香糖", "price": 5, "kind": "消耗品", "description": "一盒薄荷口味。" }
+          ]
+        },
+        "shop_drugstore": {
+          "name": "安和藥妝店",
+          "location": "fsic_b1_drugstore",
+          "goods": [
+            { "name": "止痛藥", "price": 25, "kind": "消耗品", "description": "一盒成藥，用於一般頭痛與痠痛。" },
+            { "name": "解酒藥", "price": 35, "kind": "消耗品", "description": "一盒，喝酒前後服用。" },
+            { "name": "保濕面霜", "price": 128, "kind": "消耗品", "description": "一罐日常保養用的面霜。" },
+            { "name": "潔面乳", "price": 69, "kind": "消耗品", "description": "一條溫和的洗臉用品。" },
+            { "name": "口紅", "price": 189, "kind": "消耗品", "description": "一支日常色號的口紅。" },
+            { "name": "粉底液", "price": 259, "kind": "消耗品", "description": "一瓶日常底妝。" },
+            { "name": "衛生棉", "price": 22, "kind": "消耗品", "description": "一包日用。" },
+            { "name": "面膜", "price": 79, "kind": "消耗品", "description": "一盒五片。" },
+            { "name": "洗髮精", "price": 58, "kind": "消耗品", "description": "一瓶日用洗髮精。" },
+            { "name": "護手霜", "price": 39, "kind": "消耗品", "description": "一條小管護手霜。" }
+          ]
+        },
+        "shop_boutique": {
+          "name": "雅序精品店",
+          "location": "fsic_1f_boutique",
+          "goods": [
+            {
+              "name": "名牌手提包",
+              "price": 8800,
+              "kind": "衣物",
+              "description": "皮革手提包，五金件擦得發亮，附防塵袋。",
+              "wear": "bag",
+              "style": ["正式", "精緻"]
+            },
+            {
+              "name": "真絲洋裝",
+              "price": 3600,
+              "kind": "衣物",
+              "description": "垂墜感很好的真絲洋裝。",
+              "wear": "dress",
+              "style": ["正式", "優雅"]
+            },
+            {
+              "name": "機械腕錶",
+              "price": 12800,
+              "kind": "衣物",
+              "description": "錶面簡潔的機械腕錶。",
+              "wear": "accessory_hand",
+              "style": ["正式"]
+            },
+            {
+              "name": "羊絨披肩",
+              "price": 980,
+              "kind": "衣物",
+              "description": "柔軟的羊絨披肩。",
+              "wear": "outerwear",
+              "style": ["優雅"]
+            },
+            {
+              "name": "真皮皮帶",
+              "price": 680,
+              "kind": "衣物",
+              "description": "素面的真皮皮帶，銀色釦頭。",
+              "wear": "accessory_waist",
+              "style": ["正式"]
+            },
+            { "name": "香水", "price": 560, "kind": "消耗品", "description": "小瓶的花果調香水。" },
+            {
+              "name": "絲質絲巾",
+              "price": 420,
+              "kind": "衣物",
+              "description": "印花的絲質絲巾。",
+              "wear": "accessory_neck",
+              "style": ["優雅"]
+            }
+          ]
+        },
+        "shop_online": {
+          "name": "滬購網",
+          "deliveryHours": 24,
+          "goods": [
+            {
+              "name": "連身洋裝",
+              "price": 399,
+              "kind": "衣物",
+              "description": "碎花連身洋裝，過膝長度，適合休假。",
+              "wear": "dress",
+              "style": ["可愛", "休閒"]
+            },
+            {
+              "name": "薄外套",
+              "price": 359,
+              "kind": "衣物",
+              "description": "淺卡其色薄外套，有口袋。",
+              "wear": "outerwear",
+              "style": ["休閒"]
+            },
+            {
+              "name": "高跟鞋",
+              "price": 459,
+              "kind": "衣物",
+              "description": "七公分細跟高跟鞋。",
+              "wear": "shoes",
+              "style": ["正式", "性感"]
+            },
+            {
+              "name": "運動鞋",
+              "price": 399,
+              "kind": "衣物",
+              "description": "輕量的慢跑鞋。",
+              "wear": "shoes",
+              "style": ["運動"]
+            },
+            {
+              "name": "帆布包",
+              "price": 89,
+              "kind": "衣物",
+              "description": "素色帆布托特包，容量夠大。",
+              "wear": "bag",
+              "style": ["休閒"]
+            },
+            {
+              "name": "針織上衣",
+              "price": 229,
+              "kind": "衣物",
+              "description": "柔軟的針織上衣，顏色溫和。",
+              "wear": "top",
+              "style": ["休閒", "可愛"]
+            },
+            { "name": "補光燈", "price": 129, "kind": "其他", "description": "直播用的環形補光燈，附腳架。" },
+            { "name": "桌面補光燈", "price": 169, "kind": "其他", "description": "夾在桌邊的柔光燈，色溫和亮度都能調。" },
+            { "name": "入門微單相機", "price": 3299, "kind": "其他", "description": "可換鏡頭的小相機，附一顆標準鏡頭，螢幕能翻到前面自拍。" },
+            { "name": "入門直播電腦組", "price": 4800, "kind": "其他", "description": "主機、螢幕、鏡頭與麥克風一整組，占掉半張書桌。" },
+            { "name": "高階直播主機組", "price": 12800, "kind": "其他", "description": "跑得動多機位與濾鏡，附一對柔光燈。" },
+            { "name": "手機支架", "price": 49, "kind": "其他", "description": "可調角度的桌面手機支架。" },
+            { "name": "藍牙麥克風", "price": 299, "kind": "其他", "description": "直播用的領夾式麥克風。" },
+            { "name": "化妝鏡", "price": 69, "kind": "其他", "description": "附燈的桌上化妝鏡。" },
+            { "name": "耳機", "price": 199, "kind": "其他", "description": "入耳式耳機。" },
+            { "name": "收納盒", "price": 45, "kind": "其他", "description": "桌面收納盒。" },
+            { "name": "保溫杯", "price": 79, "kind": "其他", "description": "不鏽鋼保溫杯。" },
+            { "name": "筆記本", "price": 25, "kind": "其他", "description": "硬皮筆記本。" }
+          ]
+        }
+      },
+      "openTags": ["商店", "百貨", "市場", "攤位", "商圈", "夜市"],
+      "delivery": {
+        "hours": 24
+      }
+    },
+    "phone": {
+      "app": { "title": "微信", "accent": "#07c160" },
+      "proactive": {
+        "perDay": 0.5,
+        "minAffinity": 10,
+        "hours": [9, 23],
+        "reasons": ["問你吃過飯沒", "分享一張路上拍的照片", "抱怨今天的工作", "問你今晚想不想一起看個劇", "提醒你天氣變冷記得加衣服"]
+      },
+      "people": {}
+    },
+    "platform": {
+      "platforms": [
+        {
+          "id": "xiaohongshu",
+          "name": "小紅書",
+          "accent": "#ff5470",
+          "glyph": "紅",
+          "description": "種草與生活紀錄的地方，雙欄的圖文筆記，觀眾多是年輕女生，愛看穿搭、租屋、探店和避雷。",
+          "voice": "像跟姐妹分享：開頭直接講事，句子口語、分段短，偶爾一兩個表情符號；常寫「姐妹」「踩雷」「蹲一個」「親測」；標籤兩到四個，偏生活化；語氣有真心也有誇張，但不必每句都激動。",
+          "layout": "masonry",
+          "post": true,
+          "live": true,
+          "chat": true,
+          "warn": 2,
+          "ban": 4,
+          "reach": 1.2,
+          "tip": 0.7,
+          "grow": 1.1,
+          "cut": 0.5,
+          "hot": [
+            [
+              12,
+              14
+            ],
+            [
+              19,
+              23
+            ]
+          ]
+        },
+        {
+          "id": "douyin",
+          "name": "抖音",
+          "accent": "#35e0da",
+          "icon": "music",
+          "description": "上下滑的短影片，節奏快，什麼人都在刷，靠一個畫面和一句話留住人。",
+          "voice": "很短：一句話配一兩個標籤，常是反差或自嘲，像字幕不像文章；偶爾只打幾個字或一個表情；愛跟風用流行的句型，不解釋來龍去脈。",
+          "layout": "reel",
+          "post": true,
+          "live": true,
+          "chat": true,
+          "video": 1.2,
+          "warn": 3,
+          "ban": 4,
+          "reach": 1,
+          "tip": 1,
+          "grow": 1,
+          "cut": 0.5,
+          "hot": [
+            [
+              12,
+              13
+            ],
+            [
+              20,
+              24
+            ]
+          ]
+        },
+        {
+          "id": "bilibili",
+          "name": "B站",
+          "accent": "#fb7299",
+          "glyph": "B",
+          "description": "彈幕和長影片的社區，學生和剛工作的人多，喜歡認真的內容，也喜歡玩梗。",
+          "voice": "像跟老觀眾聊天：標題直白帶點梗，正文講過程、講細節，常見「各位」「先說結論」「下次一定」「鴿了」；偶爾一句自嘲；標籤偏分區與興趣。",
+          "layout": "list",
+          "post": true,
+          "live": true,
+          "chat": true,
+          "video": 1.2,
+          "warn": 3,
+          "ban": 5,
+          "reach": 0.8,
+          "tip": 0.85,
+          "grow": 0.8,
+          "cut": 0.5,
+          "hot": [
+            [
+              18,
+              23
+            ]
+          ],
+          "paid": {
+            "name": "B站大航海",
+            "unit": "艦長",
+            "joined": "開通了艦長",
+            "every": "month",
+            "price": 168,
+            "perRoot": 0.12,
+            "minFans": 1000,
+            "needs": "live"
+          }
+        },
+        {
+          "id": "x",
+          "name": "X",
+          "accent": "#d7dde4",
+          "glyph": "X",
+          "get": "store",
+          "description": "匿名的短文與圖片，深夜最熱鬧，什麼都有人發，熟人少、陌生人直接。",
+          "voice": "短而隨意，想到什麼打什麼；常省略主詞，標籤帶 # 不多；直白、有點懶，有時只有一句和一張圖；偶爾提一句主頁裡有別的東西。",
+          "layout": "list",
+          "post": true,
+          "chat": true,
+          "warn": 5,
+          "reach": 0.9,
+          "grow": 1,
+          "cut": 0.3,
+          "hot": [
+            [
+              21,
+              26
+            ]
+          ],
+          "paid": {
+            "name": "X 訂閱",
+            "unit": "訂閱者",
+            "joined": "訂閱了帳號",
+            "every": "month",
+            "price": 30,
+            "perRoot": 0.35,
+            "minFans": 1000,
+            "needs": "post"
+          }
+        },
+        {
+          "id": "onlyfans",
+          "name": "OnlyFans",
+          "accent": "#3fc4ff",
+          "glyph": "OF",
+          "get": "store",
+          "description": "付費訂閱的私房內容，觀眾少、出手大方，想看別處看不到的。",
+          "voice": "像寫給自己的付費粉絲：親近、直接，講這次拍了什麼、下次想拍什麼；常稱「你們」，偶爾撒嬌或吊胃口；標籤很少。",
+          "layout": "masonry",
+          "post": true,
+          "live": true,
+          "chat": true,
+          "reach": 0.3,
+          "tip": 1.8,
+          "grow": 0.12,
+          "cut": 0.2,
+          "hot": [
+            [
+              22,
+              26
+            ]
+          ],
+          "paid": {
+            "name": "OnlyFans 訂閱",
+            "unit": "訂閱者",
+            "joined": "訂閱了頻道",
+            "every": "week",
+            "price": 15,
+            "perRoot": 1,
+            "minFans": 100,
+            "needs": "post"
+          }
+        },
+        {
+          "id": "telegram",
+          "name": "Telegram",
+          "aliases": [
+            "TG",
+            "電報"
+          ],
+          "accent": "#5aa9e6",
+          "icon": "arrowRight",
+          "get": "store",
+          "description": "加密的聊天軟體，群和私訊為主，熟面孔靠邀請進來，聊什麼的都有。",
+          "layout": "list",
+          "chat": true,
+          "group": true
+        },
+        {
+          "id": "wechat",
+          "name": "微信",
+          "aliases": [
+            "WeChat",
+            "VX"
+          ],
+          "accent": "#07c160",
+          "description": "熟人之間的地方：聊天、群，還有只有認識的人看得到的朋友圈。",
+          "in": "messages",
+          "circle": {
+            "name": "朋友圈"
+          },
+          "group": true
+        },
+        {
+          "id": "yedie",
+          "name": "夜蝶直播",
+          "aliases": [
+            "夜蝶"
+          ],
+          "accent": "#b794ff",
+          "glyph": "蝶",
+          "get": "invite",
+          "description": "一個說關就關的直播站，人不多、出手闊，誰也不太問你是誰。",
+          "voice": "聊天室和私訊都很直接，暱稱多是代號；話短，喜歡指名、催促和打聽；說話沒什麼顧忌。",
+          "layout": "list",
+          "live": true,
+          "chat": true,
+          "reach": 0,
+          "tip": 1.5,
+          "grow": 0.45,
+          "cut": 0.5,
+          "hot": [
+            [
+              22,
+              27
+            ]
+          ]
+        }
+      ],
+      "levels": [
+        {
+          "name": "日常",
+          "hint": "平常的穿著與話題，好好打扮也算"
+        },
+        {
+          "name": "養眼",
+          "hint": "貼身、偏短、看得出刻意展現身材"
+        },
+        {
+          "name": "擦邊",
+          "hint": "布料很少，姿勢或話裡有暗示"
+        },
+        {
+          "name": "大膽",
+          "hint": "內衣、幾乎沒穿，話說得很白"
+        },
+        {
+          "name": "露骨",
+          "hint": "直接的性內容"
+        }
+      ],
+      "starts": 500,
+      "perFan": 0.35,
+      "rules": {
+        "warnKeepDays": 30,
+        "limitDays": 7,
+        "stopDays": 7,
+        "relapseDays": 30
+      },
+      "curve": {
+        "rise": 1500,
+        "fall": 12000,
+        "gain": 1.25
+      },
+      "groups": {
+        "perDay": 0.003,
+        "keep": 7,
+        "price": 50
+      },
+      "studio": {
+        "platform": "douyin",
+        "fans": [
+          5000,
+          30000
+        ]
+      }
+    },
+    "photos": {
+      "gear": [
+        {
+          "kind": "camera",
+          "match": [
+            "二手相機"
+          ],
+          "score": 65
+        },
+        {
+          "kind": "camera",
+          "match": [
+            "微單",
+            "相機"
+          ],
+          "score": 80
+        },
+        {
+          "kind": "light",
+          "match": [
+            "補光燈",
+            "環形燈"
+          ],
+          "score": 85
+        }
+      ],
+      "base": {
+        "camera": 50,
+        "light": [
+          60,
+          50,
+          40
+        ]
+      },
+      "scenes": [
+        {
+          "id": "window",
+          "name": "窗邊"
+        },
+        {
+          "id": "night",
+          "name": "夜景"
+        },
+        {
+          "id": "cafe",
+          "name": "咖啡店"
+        },
+        {
+          "id": "mirror",
+          "name": "鏡前"
+        },
+        {
+          "id": "studio",
+          "name": "棚拍"
+        },
+        {
+          "id": "rain",
+          "name": "雨天"
+        },
+        {
+          "id": "sunset",
+          "name": "夕陽"
+        },
+        {
+          "id": "room",
+          "name": "房間"
+        },
+        {
+          "id": "food",
+          "name": "食物"
+        },
+        {
+          "id": "dance",
+          "name": "舞蹈"
+        },
+        {
+          "id": "street",
+          "name": "街頭"
+        },
+        {
+          "id": "selfie",
+          "name": "自拍"
+        },
+        {
+          "id": "group",
+          "name": "合照"
+        },
+        {
+          "id": "outfit",
+          "name": "穿搭"
+        },
+        {
+          "id": "fitness",
+          "name": "健身"
+        },
+        {
+          "id": "travel",
+          "name": "旅行"
+        },
+        {
+          "id": "unbox",
+          "name": "開箱"
+        },
+        {
+          "id": "pet",
+          "name": "寵物"
+        },
+        {
+          "id": "screen",
+          "name": "文字截圖"
+        },
+        {
+          "id": "study",
+          "name": "工作學習"
+        },
+        {
+          "id": "sexy",
+          "name": "性感穿著",
+          "adult": true
+        },
+        {
+          "id": "nude",
+          "name": "裸露",
+          "adult": true
+        },
+        {
+          "id": "intimate",
+          "name": "多人親密",
+          "adult": true
+        },
+        {
+          "id": "other",
+          "name": "其他"
+        }
+      ],
+      "subjects": [
+        {
+          "id": "selfie",
+          "label": "自拍",
+          "self": true
+        },
+        {
+          "id": "body",
+          "label": "全身",
+          "self": true
+        },
+        {
+          "id": "view",
+          "label": "風景",
+          "self": false
+        },
+        {
+          "id": "food",
+          "label": "食物",
+          "self": false
+        },
+        {
+          "id": "other",
+          "label": "其他",
+          "self": false
+        }
+      ],
+      "clips": [
+        {
+          "seconds": 15,
+          "minutes": 10
+        },
+        {
+          "seconds": 60,
+          "minutes": 15
+        },
+        {
+          "seconds": 180,
+          "minutes": 30
+        }
+      ]
+    },
+    "feed": {
+      "accounts": [
+        {
+          "id": "acc_joan",
+          "platform": "xiaohongshu",
+          "name": "喬安的衣櫃",
+          "text": "平價穿搭號，實在，愛算錢",
+          "fans": 8000,
+          "perDay": 1.2,
+          "topics": [
+            "一條坐下不會皺的裙子，¥139",
+            "鞋櫃大掃除，丟掉三雙只穿過一次的",
+            "三件不到一百的背心上身實測",
+            "洗壞了一件毛衣，記下洗滌教訓",
+            "通勤一週的五套搭配"
+          ]
+        },
+        {
+          "id": "acc_rent",
+          "platform": "xiaohongshu",
+          "name": "滬漂第三年",
+          "text": "租房避坑和省錢記錄，語氣平淡但很細",
+          "fans": 15600,
+          "perDay": 0.9,
+          "topics": [
+            "看了五間房，四間照片和實物對不上",
+            "押金條款寫著清潔費照扣",
+            "把電費帳單和房東對了一遍",
+            "便利店的晚間折扣幾點開始",
+            "合租室友半夜洗衣服怎麼談",
+            "搬家叫車比上次貴了一截"
+          ]
+        },
+        {
+          "id": "acc_wanwan",
+          "platform": "douyin",
+          "name": "晚晚不睡",
+          "text": "夜裡開播唱歌的主播，聲音軟，記得常來的人",
+          "fans": 21000,
+          "perDay": 1.0,
+          "topics": [
+            "新麥克風到了，幫忙聽聽有沒有底噪",
+            "昨晚唱到一半鄰居敲牆",
+            "清唱一段副歌，跑調也不重錄",
+            "下播後煮了一碗泡麵",
+            "環形燈的燈管壞了一邊"
+          ],
+          "live": [
+            {
+              "days": [
+                0,
+                2,
+                4,
+                5
+              ],
+              "from": 21,
+              "hours": 3,
+              "kind": "唱歌"
+            }
+          ]
+        },
+        {
+          "id": "acc_ak",
+          "platform": "douyin",
+          "name": "阿K跳舞中",
+          "text": "練舞和扒舞的記錄，膝蓋常青",
+          "fans": 12400,
+          "perDay": 0.8,
+          "topics": [
+            "扒舞扒到能跳為止",
+            "練了三個禮拜的轉身終於不暈了",
+            "練舞室的地板滑了一跤",
+            "舊舞鞋開膠，用膠帶纏著跳",
+            "鏡子裡發現自己慢了半拍"
+          ],
+          "live": [
+            {
+              "days": [
+                1,
+                3,
+                6
+              ],
+              "from": 20,
+              "hours": 2,
+              "kind": "跳舞"
+            }
+          ]
+        },
+        {
+          "id": "acc_deer",
+          "platform": "bilibili",
+          "name": "鹿鳴的深夜電台",
+          "text": "助眠和閒聊的直播，慢節奏，愛讀投稿",
+          "fans": 9300,
+          "perDay": 0.5,
+          "topics": [
+            "雨聲白噪音錄了兩個小時",
+            "讀一封聽眾講通勤的投稿",
+            "新買的雙耳麥克風試聲",
+            "昨晚有人在彈幕裡聊到睡著",
+            "枕頭邊的小風扇聲音有點吵"
+          ],
+          "live": [
+            {
+              "days": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ],
+              "from": 23,
+              "hours": 2,
+              "kind": "助眠"
+            }
+          ]
+        },
+        {
+          "id": "acc_zhao",
+          "platform": "bilibili",
+          "name": "老趙很忙",
+          "text": "修東西和做飯的生活號，話多又認真",
+          "fans": 4100,
+          "perDay": 0.4,
+          "topics": [
+            "給出租屋換了一個漏水的水龍頭",
+            "三十塊做出兩人份的晚飯",
+            "二手微波爐拆開才發現保險絲燒了",
+            "陽台上種的蔥終於能掐了",
+            "修好樓下鄰居的風扇，換到一袋橘子"
+          ]
+        },
+        {
+          "id": "acc_night",
+          "platform": "x",
+          "name": "滬上夜貓",
+          "text": "深夜發照片和碎話的匿名號，不露正臉",
+          "fans": 5400,
+          "perDay": 1.0,
+          "topics": [
+            "下夜班拍了天台外的燈",
+            "浴室鏡子起霧，只拍到肩膀",
+            "主頁簡介換了新的一行",
+            "凌晨睡不著，問有沒有人醒著",
+            "新到的吊帶比想的短"
+          ]
+        },
+        {
+          "id": "acc_peach",
+          "platform": "onlyfans",
+          "name": "白桃烏龍",
+          "text": "付費訂閱的私房號，說話甜，常預告下一組",
+          "fans": 1800,
+          "perDay": 0.6,
+          "topics": [
+            "這週的房間系列拍完了",
+            "新的睡衣到了，先不讓看全部",
+            "問訂閱的人下一組想看什麼",
+            "昨晚的直播比預期久了一小時",
+            "整理硬碟找到沒發過的幾張"
+          ],
+          "live": [
+            {
+              "days": [
+                4,
+                5
+              ],
+              "from": 23,
+              "hours": 2,
+              "kind": "聊天"
+            }
+          ]
+        },
+        {
+          "id": "acc_pear",
+          "platform": "yedie",
+          "name": "梨子",
+          "text": "夜蝶上不太固定的主播，來去都不打招呼",
+          "fans": 620,
+          "perDay": 0.3,
+          "topics": [
+            "今晚心情好，多聊一會兒",
+            "上次畫面斷掉的那段補上",
+            "換了一盞暗一點的燈",
+            "有人一直問她住哪一區"
+          ],
+          "live": [
+            {
+              "days": [
+                2,
+                5
+              ],
+              "from": 22,
+              "hours": 3,
+              "kind": "聊天"
+            }
+          ]
+        }
+      ],
+      "recipes": [
+        {
+          "platforms": [
+            "xiaohongshu"
+          ],
+          "people": [
+            "剛畢業的上班族",
+            "合租的大學生",
+            "行政助理",
+            "美容院學徒",
+            "便利店夜班店員",
+            "穿搭小博主",
+            "健身房常客",
+            "養貓的獨居女生",
+            "咖啡師",
+            "剛搬來滬海的人",
+            "帶班的餐飲服務生",
+            "自由接案的設計",
+            "面試到懷疑人生的應屆生",
+            "愛做菜的上班族",
+            "探店寫手",
+            "追劇成癮的人"
+          ],
+          "topics": [
+            "通勤穿搭",
+            "租屋改造",
+            "探店打卡",
+            "面試避雷",
+            "省錢妙招",
+            "護膚空瓶",
+            "減脂餐",
+            "週末散步路線",
+            "收納心得",
+            "化妝翻車",
+            "二手撿漏",
+            "加班宵夜",
+            "室友相處",
+            "健身打卡",
+            "香水與氣味",
+            "房東與押金",
+            "淺色系房間",
+            "早八的早餐",
+            "下雨天的鞋",
+            "養貓日常",
+            "電梯裡聽到的八卦",
+            "第一份工資怎麼花",
+            "不想上班的理由",
+            "夜裡睡不著"
+          ],
+          "tones": [
+            {
+              "text": "認真分享"
+            },
+            {
+              "text": "吐槽"
+            },
+            {
+              "text": "炫耀一下"
+            },
+            {
+              "text": "求助",
+              "ask": true
+            },
+            {
+              "text": "求推薦",
+              "ask": true
+            },
+            {
+              "text": "踩雷警告"
+            },
+            {
+              "text": "心情記錄"
+            },
+            {
+              "text": "自嘲"
+            },
+            {
+              "text": "正經教學"
+            },
+            {
+              "text": "只丟一句",
+              "short": true
+            },
+            {
+              "text": "平平淡淡"
+            }
+          ],
+          "lengths": [
+            [
+              10,
+              2
+            ],
+            [
+              30,
+              3
+            ],
+            [
+              70,
+              3
+            ]
+          ]
+        },
+        {
+          "platforms": [
+            "douyin"
+          ],
+          "people": [
+            "外送員",
+            "早餐攤老闆",
+            "健身教練",
+            "大學舞蹈社",
+            "搞笑短劇創作者",
+            "下夜班的護理師",
+            "洗車工",
+            "髮型師",
+            "快遞站小哥",
+            "網約車司機",
+            "美甲師",
+            "剛入行的主播",
+            "遊戲代練",
+            "寵物店員",
+            "建築工地的年輕人",
+            "帶孩子逛街的家長"
+          ],
+          "topics": [
+            "街頭挑戰",
+            "十塊錢過一天",
+            "上班路上的意外",
+            "舞蹈翻跳",
+            "卡點換裝",
+            "貓狗搗亂",
+            "夜市小吃",
+            "宿舍整活",
+            "通勤擠電梯",
+            "老闆畫的餅",
+            "一分鐘做菜",
+            "下雨天",
+            "奇葩客人",
+            "健身動作",
+            "轉場化妝",
+            "手工小東西",
+            "天台的風",
+            "凌晨的便利店",
+            "相親現場",
+            "搬家翻車",
+            "合唱一句",
+            "路邊的燈",
+            "摸魚技巧",
+            "今天的好運"
+          ],
+          "tones": [
+            {
+              "text": "搞笑"
+            },
+            {
+              "text": "反差"
+            },
+            {
+              "text": "自嘲"
+            },
+            {
+              "text": "挑戰",
+              "ask": true
+            },
+            {
+              "text": "火大"
+            },
+            {
+              "text": "溫情"
+            },
+            {
+              "text": "炫技"
+            },
+            {
+              "text": "求支招",
+              "ask": true
+            },
+            {
+              "text": "跟風"
+            },
+            {
+              "text": "只丟一句",
+              "short": true
+            },
+            {
+              "text": "冷幽默"
+            }
+          ]
+        },
+        {
+          "platforms": [
+            "x"
+          ],
+          "people": [
+            "匿名帳號",
+            "夜班的自由人",
+            "私房照愛好者",
+            "深夜睡不著的人",
+            "圈內老面孔",
+            "剛註冊的新號",
+            "做副業的上班族",
+            "攝影師",
+            "獨居的人",
+            "愛約拍的模特",
+            "匿名吐槽號",
+            "搬運八卦的號",
+            "收藏控",
+            "愛看熱鬧的路人",
+            "失眠的設計",
+            "下班後的酒客"
+          ],
+          "topics": [
+            "天台夜景",
+            "浴室鏡子",
+            "新買的衣服",
+            "深夜的念頭",
+            "匿名投稿",
+            "約拍返圖",
+            "主頁簡介更新",
+            "被陌生人私訊",
+            "轉推一則八卦",
+            "下班小酌",
+            "睡不著",
+            "工作牢騷",
+            "身材打卡",
+            "房間一角",
+            "舊照片",
+            "價錢與門檻",
+            "假帳號提醒",
+            "平台又限流",
+            "被搬圖",
+            "交個朋友",
+            "雨夜",
+            "便利店的酒",
+            "粉絲數",
+            "刪文又重發"
+          ],
+          "tones": [
+            {
+              "text": "懶洋洋"
+            },
+            {
+              "text": "直白"
+            },
+            {
+              "text": "撩一下"
+            },
+            {
+              "text": "發牢騷"
+            },
+            {
+              "text": "警告"
+            },
+            {
+              "text": "求問",
+              "ask": true
+            },
+            {
+              "text": "炫耀"
+            },
+            {
+              "text": "碎碎念"
+            },
+            {
+              "text": "冷淡"
+            },
+            {
+              "text": "只丟一句",
+              "short": true
+            },
+            {
+              "text": "求互動",
+              "ask": true
+            }
+          ],
+          "lengths": [
+            [
+              10,
+              3
+            ],
+            [
+              30,
+              3
+            ],
+            [
+              70,
+              2
+            ]
+          ]
+        },
+        {
+          "people": [
+            "學生",
+            "剛工作的人",
+            "做飯博主",
+            "手工愛好者",
+            "遊戲玩家",
+            "唱見",
+            "舞蹈區新人",
+            "考證黨",
+            "合租的室友",
+            "知識區小透明",
+            "直播老觀眾",
+            "二次元愛好者",
+            "下班做副業的人",
+            "攝影新手",
+            "聲音主播的聽眾",
+            "數碼控"
+          ],
+          "topics": [
+            "新裝備開箱",
+            "直播預告",
+            "翻唱練習",
+            "舞蹈翻跳",
+            "合租做飯",
+            "考試倒數",
+            "遊戲卡關",
+            "手作過程",
+            "通勤聽什麼",
+            "助眠音",
+            "老歌回憶",
+            "房間設備",
+            "剪片熬夜",
+            "彈幕名場面",
+            "追番",
+            "二手相機",
+            "宿舍熄燈",
+            "第一次開播",
+            "漫展買的周邊",
+            "下雨的周末",
+            "幫忙排錯",
+            "省錢做飯",
+            "貓進鏡頭",
+            "失眠陪聊"
+          ],
+          "tones": [
+            {
+              "text": "認真"
+            },
+            {
+              "text": "玩梗"
+            },
+            {
+              "text": "先說結論"
+            },
+            {
+              "text": "鴿了"
+            },
+            {
+              "text": "求助",
+              "ask": true
+            },
+            {
+              "text": "求推薦",
+              "ask": true
+            },
+            {
+              "text": "自嘲"
+            },
+            {
+              "text": "炫耀"
+            },
+            {
+              "text": "感謝"
+            },
+            {
+              "text": "只丟一句",
+              "short": true
+            },
+            {
+              "text": "科普"
+            }
+          ],
+          "lengths": [
+            [
+              10,
+              3
+            ],
+            [
+              30,
+              3
+            ],
+            [
+              70,
+              2
+            ]
+          ]
+        }
+      ],
+      "city": [
+        {
+          "text": "四季國際中心的住戶電梯下週起要換刷門禁卡的系統，舊卡要到一樓服務台換新卡",
+          "clue": true
+        },
+        {
+          "text": "四季國際中心 B 座的電梯這週第三次停在 17 樓"
+        },
+        {
+          "text": "四季國際中心的貨梯週三晚上停用檢修，外送一律走大堂登記",
+          "clue": true
+        },
+        {
+          "text": "四季國際中心一樓的訪客登記開始要拍人臉，朋友上樓得先在大堂排隊"
+        },
+        {
+          "text": "四季國際中心地下一層的洗衣店漲價了，一件床單多收五塊"
+        },
+        {
+          "text": "外送櫃又滿了，有人把餐掛在樓梯間的扶手上"
+        },
+        {
+          "text": "半夜兩點走廊裡有高跟鞋聲，上上下下走了好幾趟"
+        },
+        {
+          "text": "四季國際中心地下生鮮超市晚上九點後的熟食打折，排隊排到電梯口"
+        },
+        {
+          "text": "15 樓有家公司半夜還亮著燈，有人說在趕招聘"
+        },
+        {
+          "text": "四季國際中心 15 樓有家貿易公司拖欠上個月工資，幾個員工在前台等人",
+          "clue": true
+        },
+        {
+          "text": "23 樓的水管半夜爆了，走廊鋪了一路的毛巾"
+        },
+        {
+          "text": "天台的門鎖換了新的，晚上上不去了"
+        },
+        {
+          "text": "車庫 B4 有輛車停了一個多月沒人認領，物業貼了單子"
+        },
+        {
+          "text": "大堂酒吧週五晚上換了新的調酒單，熟客都在問舊的那款"
+        },
+        {
+          "text": "西區那條主路下週一起要修下水道，公交要改道兩週",
+          "clue": true
+        },
+        {
+          "text": "老小區門口那條路正在挖管線，晚上走要小心坑",
+          "clue": true
+        },
+        {
+          "text": "有人發招聘避雷：寫著底薪八千，面試完才說要做滿一百二十小時"
+        },
+        {
+          "text": "濱江一家公司面試要先交服裝費，有人當場走了",
+          "clue": true
+        },
+        {
+          "text": "滬海要降溫了，晚上出門多帶件外套"
+        },
+        {
+          "text": "連著下了三天雨，路上的鞋套都賣光了"
+        },
+        {
+          "text": "地鐵早高峰有一段停運，換乘的人擠成一團"
+        },
+        {
+          "text": "有人在找一隻橘貓，最後出現的地方是老小區的車棚"
+        },
+        {
+          "text": "便利店的關東煮加了新口味，夜班的人說還行"
+        },
+        {
+          "text": "商圈的平價店換季清倉，兩件八折"
+        },
+        {
+          "text": "夜裡有人在河邊放煙花，被保安趕走了"
+        },
+        {
+          "text": "大學城的奶茶店第二杯半價，只到這週末"
+        },
+        {
+          "text": "住戶群裡有人說最近快遞被拆過，收件時看一下封條",
+          "clue": true
+        },
+        {
+          "text": "四季國際中心的住戶在抱怨空調外機整夜嗡嗡響"
+        }
+      ],
+      "starters": [
+        {
+          "platform": "xiaohongshu",
+          "tab": "rec",
+          "who": "鹽焗小番茄",
+          "text": "租房看了四間，只有這間的窗戶是真的能開。房東說「採光很好」，原來是對面燈牌很好。",
+          "tags": [
+            "租房避坑",
+            "滬漂"
+          ],
+          "pic": "window",
+          "picText": "窗外是一塊半亮的紅色燈牌"
+        },
+        {
+          "platform": "xiaohongshu",
+          "tab": "rec",
+          "who": "阿梔不熬夜",
+          "text": "通勤裙第十二天實測：坐一整天不皺，蹲下撿工牌不走光。姐妹們放心入。",
+          "tags": [
+            "通勤穿搭",
+            "平價"
+          ],
+          "pic": "mirror",
+          "picText": "試衣鏡裡的素色窄裙，手機擋著半張臉"
+        },
+        {
+          "platform": "xiaohongshu",
+          "tab": "rec",
+          "who": "下班只想躺",
+          "text": "便利店晚上九點半後的飯糰打折，我每天卡點進去，店員已經認得我了。",
+          "tags": [
+            "省錢",
+            "夜間生活"
+          ],
+          "pic": "food",
+          "picText": "貼著折扣標籤的兩個飯糰和一罐熱飲"
+        },
+        {
+          "platform": "xiaohongshu",
+          "tab": "rec",
+          "who": "花生醬麵包",
+          "text": "出租屋改造總共花了兩百出頭，其中一百六是一盞燈。值。",
+          "tags": [
+            "出租屋改造",
+            "氛圍感"
+          ],
+          "pic": "room",
+          "picText": "暖燈下堆著抱枕的小床"
+        },
+        {
+          "platform": "xiaohongshu",
+          "tab": "rec",
+          "who": "轉行中的阿檸",
+          "text": "面試被問「能接受彈性下班嗎」。我問彈到幾點，對面沉默了五秒。",
+          "tags": [
+            "面試避雷",
+            "職場"
+          ],
+          "pic": "cafe",
+          "picText": "咖啡店桌上的一份簡歷和冷掉的拿鐵"
+        },
+        {
+          "platform": "xiaohongshu",
+          "tab": "rec",
+          "who": "週末不出門",
+          "text": "下雨天在家煮了一鍋番茄湯，順便把上週沒回的訊息回完了，感覺人生清了一點。",
+          "tags": [
+            "週末",
+            "治癒"
+          ],
+          "pic": "rain",
+          "picText": "玻璃上掛滿雨珠，桌上一碗冒熱氣的湯"
+        },
+        {
+          "platform": "douyin",
+          "tab": "rec",
+          "who": "阿豪今天也很忙",
+          "text": "外送跑了三十二單，只有一單說了謝謝。那一單我會記一年。",
+          "tags": [
+            "外送日常"
+          ],
+          "pic": "street",
+          "picText": "夜裡的街口，一輛貼著反光條的電動車"
+        },
+        {
+          "platform": "douyin",
+          "tab": "rec",
+          "who": "練舞的小狗",
+          "text": "第四十遍，終於沒踩到自己。",
+          "tags": [
+            "扒舞",
+            "打卡"
+          ],
+          "pic": "dance",
+          "picText": "練舞室木地板上定格的轉身"
+        },
+        {
+          "platform": "douyin",
+          "tab": "rec",
+          "who": "一口一個小籠包",
+          "text": "十塊錢在滬海吃一天。早飯一個包子，午飯省了，晚飯也省了。",
+          "tags": [
+            "挑戰",
+            "省錢"
+          ],
+          "pic": "food",
+          "picText": "便利店價格標籤前舉著手機的一隻手"
+        },
+        {
+          "platform": "douyin",
+          "tab": "rec",
+          "who": "貓在鍵盤上",
+          "text": "我上班它睡覺，我睡覺它開會。",
+          "tags": [
+            "養貓"
+          ],
+          "pic": "room",
+          "picText": "鍵盤上攤成一團的貓"
+        },
+        {
+          "platform": "douyin",
+          "tab": "rec",
+          "who": "不想當社畜",
+          "text": "老闆說公司像家一樣。難怪回家也要加班。",
+          "tags": [
+            "打工人",
+            "自嘲"
+          ],
+          "pic": "window",
+          "picText": "下午的辦公室窗邊，一杯沒動的咖啡"
+        },
+        {
+          "platform": "douyin",
+          "tab": "rec",
+          "who": "天台見",
+          "text": "風大到假髮都要飛了，但晚霞是真的。",
+          "tags": [
+            "晚霞",
+            "滬海"
+          ],
+          "pic": "sunset",
+          "picText": "天台上被風吹起的外套和一整片橘紅的天"
+        },
+        {
+          "platform": "bilibili",
+          "tab": "rec",
+          "who": "鴿子本鴿",
+          "text": "這期說好聊開箱，結果拆快遞拆了十分鐘，裡面是上個月買錯的那條線。各位引以為戒。",
+          "tags": [
+            "開箱",
+            "翻車"
+          ],
+          "pic": "room",
+          "picText": "一地的紙箱和氣泡膜"
+        },
+        {
+          "platform": "bilibili",
+          "tab": "rec",
+          "who": "夜裡唱歌的阿原",
+          "text": "翻唱了一首老歌，高音處有一點破，沒剪掉，聽起來比較像活人。",
+          "tags": [
+            "翻唱",
+            "深夜"
+          ],
+          "pic": "studio",
+          "picText": "環形燈下貼著唇邊的麥克風"
+        },
+        {
+          "platform": "bilibili",
+          "tab": "rec",
+          "who": "十五分鐘開飯",
+          "text": "先說結論：番茄炒蛋放一小勺醬油，真的不一樣。過程見視頻，評論區別吵甜鹹。",
+          "tags": [
+            "做飯",
+            "合租廚房"
+          ],
+          "pic": "food",
+          "picText": "鍋裡剛起鍋的番茄炒蛋"
+        },
+        {
+          "platform": "bilibili",
+          "tab": "rec",
+          "who": "熬夜剪片人",
+          "text": "剪到凌晨四點，發現最後一段沒錄到聲音。我現在很平靜。",
+          "tags": [
+            "剪片",
+            "崩潰"
+          ],
+          "pic": "night",
+          "picText": "只剩一盞屏幕光的房間和窗外的樓群"
+        },
+        {
+          "platform": "bilibili",
+          "tab": "rec",
+          "who": "耳機睡不著",
+          "text": "試了一晚雨聲助眠，五分鐘就睡著了。唯一問題是夢裡一直在找傘。",
+          "tags": [
+            "助眠",
+            "分享"
+          ],
+          "pic": "rain",
+          "picText": "雨天的斑馬線和掛滿水珠的透明傘"
+        },
+        {
+          "platform": "bilibili",
+          "tab": "rec",
+          "who": "漫展排隊中",
+          "text": "漫展排了兩個小時只為一張限定立牌，前面那位比我多排了一小時，我立刻不委屈了。",
+          "tags": [
+            "漫展",
+            "周邊"
+          ],
+          "pic": "other",
+          "picText": "長長隊伍末端舉著立牌的手"
+        },
+        {
+          "platform": "x",
+          "tab": "rec",
+          "who": "夜貓不睡",
+          "text": "天台沒人，拍了兩張。今晚的風剛好。",
+          "tags": [
+            "夜"
+          ],
+          "pic": "night",
+          "picText": "欄杆邊的背影，身後是整片樓的燈"
+        },
+        {
+          "platform": "x",
+          "tab": "rec",
+          "who": "浴室有霧",
+          "text": "鏡子擦了半邊，只讓你們看到這麼多。",
+          "tags": [
+            "自拍"
+          ],
+          "pic": "mirror",
+          "picText": "起霧的鏡子裡露出一側肩膀"
+        },
+        {
+          "platform": "x",
+          "tab": "rec",
+          "who": "凌晨兩點",
+          "text": "睡不著的舉手，隨便聊什麼都行。",
+          "tags": [
+            "失眠"
+          ],
+          "pic": "window",
+          "picText": "窗邊只開著一盞小燈的側影"
+        },
+        {
+          "platform": "x",
+          "tab": "rec",
+          "who": "下班小酌",
+          "text": "樓下的酒單又換了，熟客座位被佔，只好靠窗喝。",
+          "tags": [
+            "下班"
+          ],
+          "pic": "cafe",
+          "picText": "靠窗吧台上的半杯酒"
+        },
+        {
+          "platform": "x",
+          "tab": "rec",
+          "who": "刪了又發",
+          "text": "上次那張發完五分鐘就慫了。這張放久一點。",
+          "tags": [
+            "碎碎念"
+          ],
+          "pic": "room",
+          "picText": "床沿垂下的腳和一盞暖燈"
+        },
+        {
+          "platform": "x",
+          "tab": "rec",
+          "who": "匿名小蘑菇",
+          "text": "私訊一堆「在嗎」。在，但不想回。",
+          "tags": [
+            "吐槽"
+          ],
+          "pic": "other",
+          "picText": "手機屏幕的冷光映在枕頭上"
+        },
+        {
+          "platform": "onlyfans",
+          "tab": "rec",
+          "who": "白桃不加糖",
+          "text": "這週的房間系列上了，九張加一段短片。你們上次說想看的那件，我穿了。",
+          "tags": [
+            "新內容"
+          ],
+          "pic": "room",
+          "picText": "暖燈下坐在床邊，回頭看鏡頭"
+        },
+        {
+          "platform": "onlyfans",
+          "tab": "rec",
+          "who": "鏡子後面",
+          "text": "先放一張不上鎖的，其他的要訂閱的人才看得到。",
+          "tags": [
+            "預告"
+          ],
+          "pic": "mirror",
+          "picText": "試衣鏡前的半身照，手機擋著臉"
+        },
+        {
+          "platform": "onlyfans",
+          "tab": "rec",
+          "who": "深夜小橘燈",
+          "text": "昨晚聊到兩點半，謝謝陪到最後的那幾位。下次準備玩遊戲輸了加一張。",
+          "tags": [
+            "直播",
+            "感謝"
+          ],
+          "pic": "studio",
+          "picText": "環形燈旁散著幾件換下的衣服"
+        },
+        {
+          "platform": "onlyfans",
+          "tab": "rec",
+          "who": "窗邊的梨",
+          "text": "今天光線好到不想關窗簾，拍了一組逆光的。",
+          "tags": [
+            "寫真"
+          ],
+          "pic": "window",
+          "picText": "逆光裡側坐著把頭髮撥到耳後"
+        },
+        {
+          "platform": "onlyfans",
+          "tab": "rec",
+          "who": "夜班收工",
+          "text": "你們投票選的主題排在下週末。先猜猜是哪一個。",
+          "tags": [
+            "投票"
+          ],
+          "pic": "night",
+          "picText": "窗外燈海前的剪影"
+        },
+        {
+          "platform": "onlyfans",
+          "tab": "rec",
+          "who": "整理硬碟",
+          "text": "翻到幾張一直沒發的舊圖，這次放出來，只給你們。",
+          "tags": [
+            "舊圖"
+          ],
+          "pic": "sunset",
+          "picText": "天台晚霞裡被風鼓起的襯衫"
+        }
+      ],
+      "dms": [
+        {
+          "kind": "合作",
+          "weight": 3,
+          "minFans": 500,
+          "hint": "想找她合作拍攝，或請她推一樣東西"
+        },
+        {
+          "kind": "同行",
+          "weight": 3,
+          "minFans": 200,
+          "hint": "也在做內容的人，想互相認識、互相捧場"
+        },
+        {
+          "kind": "搭訕",
+          "weight": 4,
+          "minFans": 0,
+          "hint": "看了貼文想認識她，想跟她聊起來"
+        },
+        {
+          "kind": "罵人",
+          "weight": 2,
+          "minFans": 300,
+          "hint": "看她不順眼，來挑刺、洩氣"
+        },
+        {
+          "kind": "騙子",
+          "weight": 2,
+          "minFans": 100,
+          "hint": "想讓她掏錢，或交出帳號與個人資料",
+          "lines": {
+            "假客服": ["您好，這裡是帳號安全中心，您的帳號剛剛有一筆異常登入，方便跟您核實一下嗎？", "親您好，打擾一下，您的帳號收到幾條投訴，有件事需要您本人確認。", "您好，系統顯示您的帳號還沒有完成複核，我是負責協助您的專員。", "親，您這邊現在方便嗎？您帳號的一項功能異常，需要跟您對一下。", "您好，我是平台這邊的客服，您有一條違規提醒一直沒有處理，看到請回覆我。", "打擾了，您的帳號被系統標記為高風險，我可以幫您解除，您先回我一聲。", "您好，您之前提交的認證資料好像缺了一項，方便的話我跟您說一下怎麼補。"],
+            "中獎": ["恭喜您！您的帳號在本期創作者抽獎裡被抽中了，看到請回覆。", "親，您有一份活動禮品還沒領取，再不處理就要作廢了喔。", "您好，您被選為本月的幸運用戶，有一份獎勵等您確認。", "恭喜恭喜，您上榜了！我是負責發放獎勵的小助理，方便聊兩句嗎？", "您好，之前的抽獎活動您中了二等獎，一直沒有人認領，是您本人嗎？", "親，您有一筆創作獎勵待到帳，需要您配合核對一下。"],
+            "投資返利": ["你好呀，看你像是個有想法的人，最近有在留意副業嗎？", "姐妹在嗎？我這邊有個穩穩的小路子，自己做了三個月了，想分享給你。", "哈囉，冒昧打擾一下，你平常有理財的習慣嗎？", "嗨，我之前也是靠接零活過日子，後來換了個方法，想聊聊嗎？", "你好，我們群裡有老師帶著做，新人可以先看看，不勉強的。", "在嗎？有個內部名額臨時空出來了，我第一個想到你。", "你好，認識一下？我是做金融的，平常喜歡交朋友聊聊賺錢的事。"],
+            "合作收費": ["你好，我們是做達人扶持的，覺得你很有潛力，方便聊兩句嗎？", "您好，這裡是一家傳媒公司，正在招募簽約創作者，想跟您介紹一下扶持計劃。", "親，我們有品牌推廣的名額，門檻很低，有興趣了解嗎？", "你好，我是做帳號孵化的，可以幫你把流量做起來，要不要聽聽看？", "您好，我們在找拍攝模特，時間很自由，方便的話我發資料給您。", "Hi，想不想讓你的帳號上一次推薦位？我這邊剛好有名額。"],
+            "兼職刷單": ["你好，招線上兼職，手機就能做，時間自己定，有空了解一下嗎？", "親，在家就能做的小任務，做一單結一單，要不要試試？", "您好，我們在招點讚評論的兼職，不影響您本職，感興趣嗎？", "嗨，看你經常在線，有沒有興趣賺點零花？很簡單的。", "你好，店鋪衝銷量，想找幾位幫手，名額不多，先到先得。", "在嗎？有個日結的活兒，我一個朋友做了說還不錯。"],
+            "借錢急用": ["在嗎？是我啊，換號了，有件急事想跟你說。", "你現在方便嗎？我這邊出了點狀況，實在不好意思開口。", "還記得我嗎？上次聊過的，手機丟了剛補回來，你先回我一下。", "不好意思突然找你，我現在有點麻煩，身邊沒有別人可以問。", "是我，先別打電話，我這邊不方便接，打字跟你說。"],
+            "盜帳號": ["你好，有人在別的地方盜用了你的照片開帳號，我整理了證據，要看嗎？", "親，你快看看，這個頁面上掛的是不是你？我發連結給你。", "嗨，幫我投個票好嗎？點進去按一下就行，就差幾票了。", "不好意思打擾，我在一個名單裡看到你的帳號，覺得應該提醒你一聲。", "你好，你的帳號好像被人舉報了，我這邊有查詢的入口，需要嗎？"]
+          }
+        },
+        {
+          "kind": "認錯人",
+          "weight": 1,
+          "minFans": 0,
+          "hint": "把她當成另一個人，想找那個人"
+        }
+      ],
+      "circle": {
+        "perDay": 0.2,
+        "max": 4,
+        "topics": [
+          "下班路上",
+          "自己做的菜",
+          "等紅燈",
+          "週末睡過頭",
+          "加班的窗外",
+          "剛買的咖啡",
+          "晾衣服時看到的天",
+          "手機又快沒電",
+          "樓下的流浪貓",
+          "今天穿錯鞋",
+          "冰箱裡剩什麼",
+          "電梯等很久",
+          "地鐵上的座位",
+          "洗完頭不想吹",
+          "快遞拆盒",
+          "睡前那碗泡麵",
+          "半路下雨",
+          "忘記帶傘",
+          "換了新的手機殼",
+          "房間終於整理了",
+          "耳機線打結",
+          "便利店新口味",
+          "看到好看的雲",
+          "早起失敗",
+          "走路走太多",
+          "一首單曲循環",
+          "指甲剪短了",
+          "陽台的植物",
+          "夜宵的味道",
+          "被蚊子吵醒",
+          "買菜多找了一塊",
+          "鬧鐘響三次",
+          "洗衣機轉了好久"
+        ]
+      },
+      "perPage": 8
+    },
+    "director": {
+      "themes": [
+        "樓裡的人互相打聽，消息多半從洗衣店、吧台、電梯傳開。",
+        "門禁卡分得出人：哪一層下電梯，別人就怎麼看你。",
+        "外送員、技師、白領和旅客擠同一部電梯，彼此裝作沒看見。",
+        "房租和水電到日子就扣，手頭緊的人很多，借錢和預支是常事。",
+        "招聘啟事寫得好聽，細節要面試完、簽字前才說清楚。",
+        "合約裡的墊付、分成和違約金，常常比工資本身更要緊。",
+        "手機裡什麼都有：群、朋友圈、接單和八卦，半夜的訊息比白天多。",
+        "熟人之間講人情，幫過的忙別人記得，欠的也記得。",
+        "一張照片、一段錄影，轉出去就收不回來。",
+        "物業和保安對很多事睜一隻眼閉一隻眼，只要不鬧大。",
+        "深夜的便利店和天台最容易聽到真話。"
+      ]
+    },
+    "livestream": {
+      "note": "直播（10 章 §5、ADR 0051；dev/work/M9-stage-data.md B 段）。禮物、暱稱、留言、快速播的句子是本世界自擬。",
+      "occupation": "streamer",
+      "kinds": [
+        {"id": "chat", "label": "聊天"},
+        {"id": "sing", "label": "唱歌", "needs": "mic"},
+        {"id": "dance", "label": "跳舞", "needs": "camera"},
+        {"id": "game", "label": "遊戲", "needs": "computer"},
+        {"id": "asmr", "label": "助眠", "needs": "mic"}
+      ],
+      "gifts": [
+        {"name": "螢火蟲", "price": 1},
+        {"name": "紙星星", "price": 3},
+        {"name": "薄荷糖", "price": 5},
+        {"name": "熱可可", "price": 10},
+        {"name": "橘子汽水", "price": 15},
+        {"name": "手寫便籤", "price": 20},
+        {"name": "草莓蛋塔", "price": 30},
+        {"name": "晚安信封", "price": 52},
+        {"name": "招福貓鈴", "price": 66},
+        {"name": "一盞夜燈", "price": 99},
+        {"name": "老黑膠唱片", "price": 188},
+        {"name": "一整年手帳", "price": 366},
+        {"name": "月光琉璃瓶", "price": 520},
+        {"name": "滿城煙花", "price": 999}
+      ],
+      "names": [
+        "半糖去冰", "今晚不加班", "橘貓饅頭", "阿哲哲", "小滬漂", "凌晨三點半", "芋泥啵啵", "山茶與海",
+        "一顆酸梅", "Leo_77", "喵嗚不停", "南風知我", "打工魂燃燒中", "北岸的風", "momo醬", "貓耳朵卷",
+        "熬夜冠軍", "土豆絲不放醋", "晚風吹過", "Kevin陳", "栗子蛋糕", "懶羊羊本羊", "三分鐘熱度", "雨天不帶傘",
+        "咖啡續命中", "阿澤", "西柚汁", "星期八", "鹹魚翻身中", "溫開水", "楊梅酒", "老王的鄰居",
+        "風鈴響了", "Aiden9", "困困熊", "薯條配冰淇淋", "不想起床", "青檸氣泡", "半夜餓了", "小魚乾",
+        "十二月的橙", "舊書攤", "棉被封印者", "Yuki小雪", "地鐵末班車", "香菜退散", "月亮打烊了", "阿浩在滬",
+        "多喝熱水", "一口奶蓋", "電量百分之三", "窗邊的綠蘿", "胖達滾滾", "隔壁小陳", "快樂肥宅水", "Neo_w",
+        "白日做夢家", "糖炒栗子", "藍莓鬆餅", "風停在巷口", "零點零一分", "草莓大福", "養生少年", "樓下便利店"
+      ],
+      "filler": [
+        "來了來了", "晚上好呀", "剛下班，趕上了", "今天播多久？", "這燈光好看", "聲音有點小",
+        "現在聽得清了", "背景音樂是什麼", "哈哈哈哈哈", "笑死我了", "再來一個", "好聽",
+        "唱得不錯啊", "吃飯了沒", "我在吃泡麵", "今天天氣好悶", "你們都不睡的嗎", "明天還要早八",
+        "掛著聽一會兒", "先點個讚", "新來的，打個招呼", "這件衣服好看", "鏡頭往左一點", "畫面卡了一下",
+        "是我網不好嗎", "主播喝口水吧", "聊聊今天發生什麼", "樓上說得對", "同感", "我也是這麼想的",
+        "這都行？", "真的假的", "蹲一個下次", "關注了關注了", "走了走了，晚安", "洗完澡回來了",
+        "加班中偷偷看", "室友問我笑什麼", "有點捨不得下線", "下次什麼時候播", "能點歌嗎", "講個故事唄",
+        "這把有了", "打得好菜哈哈"
+      ],
+      "lines": {
+        "good": [
+          "彈幕刷得很勤，禮物一個接一個",
+          "人越聚越多，聊天室熱鬧了好一陣",
+          "氣氛很熱，不少人喊著別下播",
+          "連著幾份大禮，留言快得看不完",
+          "有人拉了朋友進來，在線人數往上跳",
+          "這一段接得很順，大家都捨不得走"
+        ],
+        "normal": [
+          "聊天室不快不慢，偶爾有人送點小禮",
+          "幾個熟面孔在接話，場子穩穩的",
+          "有人進有人出，人數沒什麼起伏",
+          "留言斷斷續續，零星收到幾份禮",
+          "平平常常的一段，沒出什麼狀況",
+          "大家掛著聽，隔一會兒回一句"
+        ],
+        "low": [
+          "半天沒什麼人說話",
+          "在線人數掉了下去，禮物也稀稀落落",
+          "聊天室很安靜，只有一兩個人還在",
+          "進來的人看一眼就走了",
+          "找了幾個話題，都沒什麼人接",
+          "這一段很冷，留言隔很久才跳一條"
+        ]
+      },
+      "events": [
+        {"id": "meet", "chance": 0.01, "text": "常來的人私訊，問能不能私下見一面"},
+        {"id": "area", "chance": 0.006, "text": "聊天室有人說出主角住的那一帶"},
+        {"id": "trolls", "chance": 0.012, "text": "一群人湧進來帶節奏"},
+        {"id": "clip", "chance": 0.008, "platforms": ["onlyfans", "yedie"], "text": "有人說在別的群組看到主角的錄影"},
+        {"id": "down", "chance": 0.006, "platforms": ["yedie"], "text": "畫面斷掉，App 打不開了"}
+      ],
+      "rigs": [
+        {"match": ["直播主機"], "label": "高階直播主機", "boost": 1.08},
+        {"match": ["直播電腦", "電腦主機", "桌上型電腦"], "label": "直播電腦", "boost": 1.05},
+        {"slot": "camera", "match": ["二手相機"], "label": "二手相機", "boost": 1.04},
+        {"slot": "camera", "match": ["微單", "相機"], "label": "微單相機", "boost": 1.08},
+        {"slot": "mic", "match": ["雙耳收音麥克風", "雙耳麥克風"], "label": "雙耳麥克風", "boost": 1.08},
+        {"slot": "mic", "match": ["電容麥克風"], "label": "電容麥克風", "boost": 1.06},
+        {"slot": "mic", "match": ["麥克風"], "label": "麥克風", "boost": 1.03}
+      ],
+      "studios": [
+        {"location": "fsic_15f_studio", "org": "org_xingqiao", "label": "工作室的直播主機", "boost": 1.35, "light": 90},
+        {"location": "fsic_15f_studio_b", "org": "org_studio_b", "label": "工作室的直播主機", "boost": 1.35, "light": 90}
+      ]
+    },
+    "skills": {"note": "加成清單（13 章 §2、ADR 0053；dev/work/M9-stage-data.md C 段 1；hint 照 M9-prompt.md S1）。", "kinds": [{"id": "stream", "name": "直播", "hint": "鏡頭表現、帶氣氛、唱歌跳舞"}, {"id": "post", "name": "貼文", "hint": "拍照、剪輯、文案"}, {"id": "service", "name": "服務", "hint": "按摩、採耳、待客、酒量"}, {"id": "haggle", "name": "議價", "hint": "殺價、談判"}, {"id": "poise", "name": "應對", "hint": "察言觀色、打圓場、嚇阻"}, {"id": "intimacy", "name": "性愛", "hint": "床上的技巧、懂得對方要什麼", "waits": true}]}
+  },
+  "tabs": {
+    "defs": [
+      { "id": "social", "title": "人際", "app": { "on": "phone", "title": "通訊錄", "group": "生活", "order": 10 } },
+      { "id": "contracts", "title": "合約", "app": { "on": "phone", "group": "生活", "order": 20 } },
+      { "id": "money", "title": "經濟", "app": { "on": "phone", "title": "銀行", "group": "生活", "order": 30 } },
+      { "id": "calendar", "title": "行事曆", "icon": "calendar", "order": 40, "app": { "on": "phone", "group": "生活", "order": 40 } },
+      { "id": "work", "title": "工作", "app": { "on": "phone", "group": "生活", "order": 50 } },
+      { "id": "courses", "title": "課程", "icon": "book", "order": 26, "app": { "on": "phone", "group": "生活", "order": 60 } }
+    ],
+    "assign": {
+      "shop.online": "phone",
+      "economy": "condition",
+      "calendar": "calendar",
+      "calendar.list": "calendar",
+      "courses.cards": "courses"
+    }
+  }
+}
